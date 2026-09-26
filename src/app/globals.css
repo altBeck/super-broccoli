@@ -47,6 +47,7 @@
      geometry / hierarchy / interaction never change — only the palette. */
   --strip-bg: #ff6000;
   --strip-fg: #080808;
+  --scrollbar-thumb: #080808;
   color-scheme: light;
 }
 
@@ -74,6 +75,7 @@
   --intro-accent: #f5efe3;
   --strip-bg: #06443a;
   --strip-fg: #fed925;
+  --scrollbar-thumb: #eae4d8;
   color-scheme: dark;
 }
 
@@ -101,6 +103,7 @@
   --intro-accent: #eae4d8;
   --strip-bg: #f3cf24;
   --strip-fg: #111111;
+  --scrollbar-thumb: #eae4d8;
   color-scheme: dark;
 }
 
@@ -222,11 +225,21 @@ html.is-static {
 }
 
 html:has(.page-shell) {
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--bg);
 }
 
 html:has(.page-shell)::-webkit-scrollbar {
-  display: none;
+  width: 8px;
+}
+
+html:has(.page-shell)::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+html:has(.page-shell)::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: var(--scrollbar-thumb);
 }
 
 html.lenis,
