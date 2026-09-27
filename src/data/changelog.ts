@@ -1,0 +1,137 @@
+export type ChangelogChangeType = "Feature" | "Improvement" | "Fix";
+
+export type ChangelogChange = {
+  type: ChangelogChangeType;
+  text: string;
+};
+
+export type ChangelogEntry = {
+  id: string;
+  version: string;
+  date: string;
+  dateLabel: string;
+  title: string;
+  summary: string;
+  changes: ChangelogChange[];
+  /** Add this when the release has a dedicated case study on the site. */
+  caseStudyHref?: string;
+  caseStudyLabel?: string;
+};
+
+/**
+ * The public release history for the current portfolio repository.
+ *
+ * This intentionally starts with the repository's current era instead of
+ * guessing at older versions of the domain. Keep entries newest-first and
+ * add one line to `changes` for every user-facing feature or fix.
+ */
+export const changelogEntries: ChangelogEntry[] = [
+  {
+    id: "v0-6-1",
+    version: "v0.6.1",
+    date: "2026-09-07",
+    dateLabel: "07 Sep 2026",
+    title: "A clearer preview beyond the site",
+    summary:
+      "The portfolio now carries a more intentional identity when it is shared in a feed or message.",
+    changes: [
+      { type: "Feature", text: "Added a dedicated portfolio social preview image." },
+      { type: "Improvement", text: "Updated the social preview image to the current portfolio direction." },
+      { type: "Fix", text: "Refreshed the preview cache key so shared links pick up the latest image." },
+    ],
+  },
+  {
+    id: "v0-6-0",
+    version: "v0.6.0",
+    date: "2026-09-05",
+    dateLabel: "05 Sep 2026",
+    title: "The work stays current",
+    summary:
+      "Selected Work now reflects the projects, employer context, and evidence that are actually available to view.",
+    changes: [
+      { type: "Fix", text: "Removed duplicate Ledger previews from the gallery." },
+      { type: "Improvement", text: "Updated the employer context to Bridge." },
+      { type: "Fix", text: "Removed unavailable live-site links instead of leaving dead ends." },
+      { type: "Feature", text: "Added the Sun Dial collection screenshots." },
+      { type: "Improvement", text: "Reordered the Sun Dial gallery to follow the product story." },
+    ],
+  },
+  {
+    id: "v0-5-0",
+    version: "v0.5.0",
+    date: "2026-08-30",
+    dateLabel: "30 Aug 2026",
+    title: "The gallery gets a sharper frame",
+    summary:
+      "Project presentation was tightened across the work section, including a correction to the mobile footer crop.",
+    changes: [
+      { type: "Improvement", text: "Refined the portfolio galleries and project presentation." },
+      { type: "Fix", text: "Fixed the mobile footer wordmark crop so the full name stays in frame." },
+    ],
+  },
+  {
+    id: "v0-4-0",
+    version: "v0.4.0",
+    date: "2026-08-26",
+    dateLabel: "26 Aug 2026",
+    title: "The footer becomes a destination",
+    summary:
+      "The footer was rebuilt as a complete closing surface for contact, navigation, theme, and identity.",
+    changes: [
+      { type: "Improvement", text: "Polished portfolio interactions and homepage behavior." },
+      { type: "Feature", text: "Added the themed portfolio footer." },
+      { type: "Improvement", text: "Refined the footer across Light, Dark, and Studio themes." },
+      { type: "Improvement", text: "Tuned the Light footer sign-off and heart treatment." },
+      { type: "Improvement", text: "Updated the footer presentation to match the current visual system." },
+    ],
+  },
+  {
+    id: "v0-3-0",
+    version: "v0.3.0",
+    date: "2026-08-22",
+    dateLabel: "22 Aug 2026",
+    title: "The portfolio becomes a system",
+    summary:
+      "A new themed shell brought the hero, work section, SEO layer, and deployment metadata into one coherent foundation.",
+    changes: [
+      { type: "Feature", text: "Rebuilt the portfolio around a themed hero strip and Selected Work section." },
+      { type: "Feature", text: "Added the Light, Dark, and Studio theme system." },
+      { type: "Feature", text: "Added SEO, AEO, Vercel Analytics, and UI polish." },
+      { type: "Improvement", text: "Resolved the canonical URL from the deployment environment." },
+    ],
+  },
+  {
+    id: "v0-2-0",
+    version: "v0.2.0",
+    date: "2026-07-29",
+    dateLabel: "29 Jul 2026",
+    title: "Case-study groundwork",
+    summary:
+      "The repo moved from a portfolio shell toward a body of work that can explain decisions, not only display screens.",
+    changes: [
+      { type: "Feature", text: "Built the Ledger case study." },
+      { type: "Improvement", text: "Expanded and refined the Ledger case-study content." },
+      { type: "Improvement", text: "Updated project hero imagery." },
+      { type: "Improvement", text: "Refreshed the immersive portfolio experience." },
+    ],
+    caseStudyHref: "/#project-ledger",
+    caseStudyLabel: "Read the Ledger case study",
+  },
+  {
+    id: "v0-1-0",
+    version: "v0.1.0",
+    date: "2026-05-19",
+    dateLabel: "19 May 2026",
+    title: "The current repo era begins",
+    summary:
+      "The foundation for the present portfolio was established: a Next.js site, a clear profile, and a navigable home.",
+    changes: [
+      { type: "Feature", text: "Added the Caesar app foundation." },
+      { type: "Feature", text: "Added SEO metadata and profile content." },
+      { type: "Improvement", text: "Updated portfolio metadata and the header." },
+      { type: "Improvement", text: "Refined navigation and search indexing." },
+    ],
+  },
+];
+
+export const currentChangelogEntry = changelogEntries[0];

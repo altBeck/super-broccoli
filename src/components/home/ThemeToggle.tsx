@@ -122,7 +122,10 @@ export function ThemeToggle() {
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Change theme"
-        style={{ background: icons[mode].disc, color: icons[mode].fg }}
+        style={{
+          background: `radial-gradient(circle 20px, ${icons[mode].disc} 98%, transparent 100%)`,
+          color: icons[mode].fg,
+        }}
         onClick={() => setOpen((value) => !value)}
       >
         <svg viewBox={ICON_VIEWBOX} aria-hidden="true" focusable="false">

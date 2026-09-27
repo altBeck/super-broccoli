@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { Smiley } from "./Smiley";
 
 const githubIcon = (
   <path
@@ -46,8 +45,6 @@ const socialLinks: Array<{
 export function Intro() {
   return (
     <section className="intro" id="about" aria-label="About Beck">
-      <Smiley />
-
       <p className="intro__copy">
         Lead Product Designer at{" "}
         <a

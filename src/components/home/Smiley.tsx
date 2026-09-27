@@ -17,13 +17,13 @@ export function Smiley() {
       onClick={() => setTurns((value) => value + 1)}
     >
       <motion.span
-        animate={{ rotate: 30 + turns * 360 }}
+        animate={{ rotate: reduceMotion ? 0 : 15 + turns * 360 }}
         transition={{
           duration: reduceMotion ? 0 : 0.42,
           ease: [0.22, 1, 0.36, 1],
         }}
       >
-        <Image src={smile} alt="" sizes="64px" />
+        <Image src={smile} alt="" sizes="40px" />
       </motion.span>
     </button>
   );

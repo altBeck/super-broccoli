@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CuttingMatBehavior } from "./CuttingMatBehavior";
+import { Smiley } from "./Smiley";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function CuttingMatNav() {
@@ -17,20 +18,27 @@ export function CuttingMatNav() {
       />
 
       <nav className="cutting-mat__nav" aria-label="Primary navigation">
-        <Link className="cutting-mat__brand" href="/">
-          Beck.
-        </Link>
+        <div className="cutting-mat__signature">
+          <Smiley />
+          <Link className="cutting-mat__brand" href="/" aria-label="Beck. Home">
+            Beck.
+          </Link>
+        </div>
 
         <div className="cutting-mat__links">
-          <a href="#work">Work</a>
-          <a href="#about-me">About</a>
+          <Link className="nav-label nav-label--work" href="/#work">
+            <span className="nav-label__face"><span>Work</span></span>
+          </Link>
+          <Link className="nav-label nav-label--about" href="/#about-me">
+            <span className="nav-label__face"><span>About</span></span>
+          </Link>
           <button
-            className="cutting-mat__gallery-link"
+            className="nav-label nav-label--gallery cutting-mat__gallery-link"
             type="button"
             aria-label="Gallery"
             aria-describedby="gallery-tooltip"
           >
-            Gallery
+            <span className="nav-label__face"><span>Gallery</span></span>
             <span id="gallery-tooltip" className="cutting-mat__tooltip" role="tooltip">
               Coming Soon
             </span>

@@ -5,7 +5,7 @@ import { ProjectToolbar } from "./ProjectToolbar";
 
 export function ProjectBlock({ project }: { project: Project }) {
   return (
-    <article className="project" aria-label={project.title}>
+    <article id={`project-${project.slug}`} className="project" aria-label={project.title}>
       <ProjectToolbar projectTitle={project.title} slug={project.slug} />
 
       <div className="project-body">

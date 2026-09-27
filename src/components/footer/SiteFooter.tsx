@@ -1,5 +1,7 @@
 import { FooterEmail } from "./FooterEmail";
 import { FooterWordmark } from "./FooterWordmark";
+import Link from "next/link";
+import { currentChangelogEntry } from "@/data/changelog";
 
 const LINKEDIN = "https://linkedin.com/in/kanno-beck";
 const TWITTER = "https://x.com/bekanno";
@@ -43,16 +45,22 @@ export function SiteFooter() {
             <h3 className="site-footer__heading">Navigation</h3>
             <ul className="site-footer__links">
               <li>
-                <a href="#work">Work</a>
+                <Link href="/#work">Work</Link>
               </li>
               <li>
-                <a href="#about-me">About</a>
+                <Link href="/#about-me">About</Link>
               </li>
               <li>
                 <span className="site-footer__soon">
                   Gallery
                   <span className="site-footer__pill">Coming Soon</span>
                 </span>
+              </li>
+              <li>
+                <Link href="/changelog" aria-label={`Changelog ${currentChangelogEntry.version}`}>
+                  Changelog
+                  <span className="site-footer__version">{currentChangelogEntry.version}</span>
+                </Link>
               </li>
             </ul>
           </nav>
