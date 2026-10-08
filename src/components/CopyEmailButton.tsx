@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 
-const EMAIL = "drkannobeck@gmail.com";
+const EMAIL = "contact@bekanno.com";
 
 type Props = {
   children: ReactNode;

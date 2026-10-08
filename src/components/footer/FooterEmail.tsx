@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const EMAIL = "drkannobeck@gmail.com";
+const EMAIL = "contact@bekanno.com";
 
 /**
  * The footer's oversized email — click anywhere on it to copy. Mirrors the

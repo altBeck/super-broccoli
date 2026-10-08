@@ -29,8 +29,8 @@ export const site = {
     "Lead Product Designer at Bridge, a Breeze company, turning complex products into clear, scalable experiences through strategy, systems and craft.",
   locale: "en_US",
   // Update when user-facing portfolio content or its machine-readable metadata changes.
-  lastModified: "2026-09-08",
-  email: "drkannobeck@gmail.com",
+  lastModified: "2026-10-08",
+  email: "contact@bekanno.com",
   employer: {
     name: "Bridge",
     url: "https://bridgenetwork.trade",
