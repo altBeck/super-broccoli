@@ -29,8 +29,11 @@ export function SmoothScroll() {
       lenis = new Lenis({
         anchors: { offset: -64 },
         autoRaf: true,
-        lerp: 0.1,
+        // Follow wheel input a little more promptly so the page feels guided,
+        // not captured by the smoothing layer.
+        lerp: 0.16,
         smoothWheel: true,
+        wheelMultiplier: 1.05,
       });
     };
 

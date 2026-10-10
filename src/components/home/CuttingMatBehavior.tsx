@@ -45,8 +45,8 @@ export function CuttingMatBehavior() {
     };
 
     const onScroll = () => {
-      revealAndStay();
-      scheduleHide();
+      clearIdleTimer();
+      setHidden(window.scrollY > TOP_ZONE);
     };
     const onPointerEnter = () => {
       pointerInside = true;

@@ -10,7 +10,7 @@ import {
   useSyncExternalStore,
   type TouchEvent,
 } from "react";
-import type { Project } from "@/data/projects";
+import type { GalleryItem, Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import lightboxArrow from "@/images/left-switch.svg";
 import {
@@ -31,6 +31,10 @@ const lightboxBlurLayers: Array<{ blur: number; mask: string }> = [
 ];
 
 type GalleryDirection = -1 | 1;
+
+function getGallerySource(item: GalleryItem) {
+  return typeof item === "object" && "kind" in item ? item.src : item;
+}
 
 const lightboxSlideVariants = {
   enter: (direction: GalleryDirection) => ({
@@ -149,7 +153,9 @@ export function ProjectGallery({ project }: { project: Project }) {
   }, [galleryLength, navigateGallery, selectedIndex]);
 
   const selectedImage =
-    selectedIndex === null ? null : project.gallery[selectedIndex];
+    selectedIndex === null
+      ? null
+      : getGallerySource(project.gallery[selectedIndex]);
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     if (event.touches.length !== 1) return;
@@ -198,7 +204,8 @@ export function ProjectGallery({ project }: { project: Project }) {
         className={cn("project-gallery", `project-gallery--${view.layout}`)}
         data-mobile={view.mobileView}
       >
-        {project.gallery.map((image, index) => {
+        {project.gallery.map((item, index) => {
+          const image = getGallerySource(item);
           const animated = typeof image === "string";
           return (
             <button

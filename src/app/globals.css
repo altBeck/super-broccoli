@@ -435,7 +435,7 @@ button {
      inset:0 and never bleeds */
   overflow: visible;
   background-color: var(--cutting-green);
-  /* reveals on scroll, tucks away on idle (see CuttingMatNav) */
+  /* hides during reading; interactions reveal it again (see CuttingMatNav) */
   transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
   will-change: transform;
 }
@@ -1588,7 +1588,7 @@ button {
   line-height: 1.05;
 }
 
-/* ---- About Me ----------------------------------------------------------- */
+/* ---- About -------------------------------------------------------------- */
 .about {
   margin-top: 132px;
 }
@@ -1630,34 +1630,6 @@ button {
   font-weight: 600;
   letter-spacing: -0.0256em;
   line-height: 1.2;
-}
-
-/* Open-to-work status — deep-green pill with a bright, high-contrast mint label
-   so availability reads clearly on every theme. */
-.about__status {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  flex: 0 0 auto;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  background: #064239;
-  color: #6ee7b7;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-/* On the deep-green studio ground the dark pill would vanish — swap to a bright
-   mint fill with dark text and a hairline edge so it stays a clear chip. */
-:root[data-theme="studio"] .about__status {
-  background: #6ee7b7;
-  color: #063a30;
-  border-color: rgb(6 58 48 / 20%);
 }
 
 .about__portrait {
@@ -1721,7 +1693,7 @@ button {
   height: 50px;
   padding: 0 22px;
   border-radius: 3px;
-  background: var(--link-blue);
+  background: var(--cutting-green);
   color: #fff;
   font-size: 15px;
   font-weight: 500;
@@ -1736,10 +1708,10 @@ button {
 
 .about__resume:hover {
   transform: translateY(-1px);
-  background: #3232c4;
+  background: #0a5a4d;
   box-shadow:
-    0 1px 2px rgb(24 24 112 / 22%),
-    0 5px 10px -4px rgb(59 59 209 / 26%);
+    0 1px 2px rgb(6 66 57 / 22%),
+    0 5px 10px -4px rgb(6 66 57 / 30%);
 }
 
 .about__resume:focus-visible {
@@ -1752,10 +1724,10 @@ button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  /* .content-shell already reserves 96px below the page content, so the footer
-     only needs a small extra lift to sit on a calm band of the page ground. */
+  /* .content-shell already reserves space below the page content. */
   margin-top: 72px;
   padding-top: clamp(72px, 8vw, 116px);
+  padding-bottom: clamp(40px, 5vw, 72px);
   background: var(--footer-bg);
   color: var(--footer-fg);
 }
@@ -1972,63 +1944,6 @@ button {
   height: 18px;
 }
 
-/* -- giant wordmark: bleeds off both edges and clips at the footer base -- */
-.site-footer__wordmark {
-  margin-top: clamp(28px, 4vw, 56px);
-  overflow: hidden;
-}
-
-.site-footer__wordmark span {
-  display: block;
-  margin-bottom: -0.14em;
-  color: var(--footer-wordmark);
-  font-size: clamp(72px, 19.4vw, 300px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 0.78;
-  opacity: var(--footer-wordmark-opacity);
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-@media (min-width: 561px) {
-  /* The name arrives once, as a small scale-up into its fixed reference crop —
-     an entrance, not a competing hero moment. */
-  .site-footer__wordmark[data-reveal-state="waiting"] span {
-    opacity: 0;
-    transform: scale(0.96);
-    transform-origin: center bottom;
-  }
-
-  .site-footer__wordmark[data-reveal-state="revealed"] span {
-    transform-origin: center bottom;
-    transition:
-      opacity 360ms ease-out,
-      transform 480ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .site-footer__wordmark[data-reveal-state] span {
-      transform: none;
-      transition: none;
-    }
-  }
-}
-
-/* The reference wordmark fills the width rather than spilling far past it;
-   its top sits on the footer's last baseline, with the lower strokes cropped. */
-@media (min-width: 561px) {
-  .site-footer__wordmark {
-    margin-top: clamp(20px, 2vw, 28px);
-    height: clamp(72px, 6.94vw, 280px);
-  }
-
-  .site-footer__wordmark span {
-    font-size: clamp(72px, 16vw, 640px);
-  }
-}
-
 /* ── footer: tablet ── */
 @media (max-width: 900px) {
   .site-footer {
@@ -2096,17 +2011,6 @@ button {
     text-align: left;
   }
 
-  /* Keep the full name in-frame, then crop it through the letterforms just as
-     the desktop footer does. The mobile wordmark needs its own measured scale:
-     inheriting the desktop minimum size clips the final "O" sideways. */
-  .site-footer__wordmark {
-    margin-top: clamp(20px, 2vw, 28px);
-    height: 6vw;
-  }
-
-  .site-footer__wordmark span {
-    font-size: 14vw;
-  }
 }
 
 @media (max-width: 1380px) {
@@ -2190,10 +2094,6 @@ button {
     gap: 14px;
     align-items: flex-start;
     justify-content: flex-start;
-  }
-
-  .about__status {
-    order: -1;
   }
 
   .about__portrait {
@@ -2419,7 +2319,604 @@ button {
   }
 }
 
+/* ---- Selected work: editorial two-up ---------------------------------- */
+.intro__actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 38px;
+  margin-top: 44px;
+  align-items: center;
+}
+
+.availability-cta {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  min-height: 58px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  padding: 14px 20px;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  isolation: isolate;
+  background-color: #04543e;
+  background-image:
+    radial-gradient(74% 122% at 18% 120%, rgb(16 132 96 / 72%), transparent 70%),
+    radial-gradient(68% 112% at 86% 8%, rgb(1 67 49 / 48%), transparent 70%),
+    radial-gradient(42% 78% at 58% 76%, rgb(28 151 111 / 24%), transparent 72%),
+    linear-gradient(180deg, #04543e 0%, #08654b 52%, #0f7e5e 100%);
+  background-position: 0% 100%, 100% 0%, 50% 100%, 0 0;
+  background-size: 170% 170%, 160% 160%, 150% 150%, 100% 100%;
+  color: #e4fff7;
+  font-size: 22px;
+  font-weight: 450;
+  letter-spacing: -0.0256em;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  animation: availability-gradient 6.4s ease-in-out infinite;
+}
+
+.availability-cta::before {
+  position: absolute;
+  z-index: 0;
+  inset: -24%;
+  content: "";
+  pointer-events: none;
+  background:
+    radial-gradient(48% 68% at 22% 56%, rgb(101 207 166 / 10%), transparent 72%),
+    radial-gradient(58% 70% at 78% 86%, rgb(0 42 31 / 12%), transparent 72%);
+  filter: blur(24px);
+  mix-blend-mode: normal;
+  opacity: 0.7;
+  animation: availability-current 6.4s ease-in-out -2.2s infinite;
+}
+
+.availability-cta__label {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+@keyframes availability-gradient {
+  0%, 100% {
+    background-position: 0% 100%, 100% 0%, 50% 100%, 0 0;
+  }
+
+  50% {
+    background-position: 16% 86%, 84% 16%, 42% 82%, 0 0;
+  }
+}
+
+@keyframes availability-current {
+  0%, 100% { transform: translate3d(-4%, 2%, 0) scale(1.02); }
+  50% { transform: translate3d(7%, -4%, 0) scale(1.08); }
+}
+
+.availability-cta:hover {
+  animation-duration: 5.4s;
+}
+
+.availability-cta:hover::before {
+  animation-duration: 5.4s;
+  opacity: 1;
+}
+
+.intro__actions .social-links {
+  margin-top: 0;
+}
+
+.selected-work {
+  margin-top: 68px;
+}
+
+.selected-work h2 {
+  color: var(--hero-orange);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.about__title {
+  font-size: 36px;
+}
+
+.selected-work .project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.project-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.editorial-project {
+  min-width: 0;
+}
+
+.project-media {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 0;
+  background: #003f33;
+  isolation: isolate;
+}
+
+.project-media--mobile {
+  aspect-ratio: 637 / 600;
+}
+
+.project-media--desktop {
+  aspect-ratio: 637 / 398;
+}
+
+.project-media--bridge {
+  aspect-ratio: 637 / 650;
+  background: rgb(41 65 80 / 60%);
+}
+
+.project-media--ledger {
+  aspect-ratio: 637 / 474;
+  background: #052202;
+}
+
+.project-media--dash {
+  aspect-ratio: 637 / 600;
+  background: #d6c49e;
+}
+
+.project-media--continuity {
+  aspect-ratio: 637 / 398;
+  background: linear-gradient(180deg, #2755a2 0%, #7a4475 100%);
+}
+
+.project-media:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 4px;
+}
+
+.project-media__slide,
+.puplar-mobile-composition {
+  position: absolute;
+  inset: 0;
+}
+
+.project-media__asset-frame {
+  position: absolute;
+  inset: 0;
+}
+
+.project-media--ledger .project-media__asset-frame {
+  top: calc(75 / 637 * 100cqw);
+  right: auto;
+  bottom: auto;
+  left: calc(-1 / 637 * 100cqw);
+  width: calc(640 / 637 * 100cqw);
+  height: calc(400 / 637 * 100cqw);
+}
+
+.project-media--bridge .project-media__asset-frame {
+  inset: 0;
+}
+
+/* The portrait signature screen is narrower than the frame. Match the other
+   Bridge screens' natural top clearance while retaining a flush bottom edge. */
+.project-media--bridge .project-media__asset-frame--3 {
+  top: calc(48 / 650 * 100%);
+  bottom: 0;
+}
+
+.project-media--bridge .project-media__image {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.project-media--bridge .project-media__playback {
+  right: calc(16 / 637 * 100cqw);
+  bottom: calc(16 / 637 * 100cqw);
+  width: calc(28 / 637 * 100cqw);
+  height: calc(28 / 637 * 100cqw);
+}
+
+.project-media__image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-composition {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.project-composition--dash {
+  background: #d6c49e;
+}
+
+.project-composition__dash-background {
+  object-fit: cover;
+  object-position: center;
+}
+
+.project-composition__dash-device {
+  position: absolute;
+  top: calc(142 / 637 * 100cqw);
+  left: calc(148 / 637 * 100cqw);
+  width: calc(342 / 637 * 100cqw);
+  height: auto;
+}
+
+.project-composition--continuity {
+  background: linear-gradient(180deg, #2755a2 0%, #7a4475 100%);
+}
+
+.project-composition__continuity-desktop {
+  position: absolute;
+  top: calc(44 / 637 * 100cqw);
+  left: calc(46 / 637 * 100cqw);
+  width: calc(545 / 637 * 100cqw);
+  height: calc(354 / 637 * 100cqw);
+}
+
+.project-composition__continuity-mobile {
+  position: absolute;
+}
+
+.project-composition__continuity-mobile--detail {
+  top: calc(44 / 637 * 100cqw);
+  left: calc(58 / 637 * 100cqw);
+  width: calc(145 / 637 * 100cqw);
+  height: calc(314 / 637 * 100cqw);
+}
+
+.project-composition__continuity-mobile--library {
+  top: calc(44 / 637 * 100cqw);
+  left: calc(228 / 637 * 100cqw);
+  width: calc(277 / 637 * 100cqw);
+  height: calc(601 / 637 * 100cqw);
+}
+
+.project-composition__image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.puplar-mobile-composition {
+  overflow: hidden;
+}
+
+.puplar-mobile-composition__background {
+  object-fit: cover;
+  object-position: center;
+}
+
+.puplar-mobile-composition__phone {
+  position: absolute;
+  z-index: 1;
+  /* The supplied transparent PNG carries a small clear border. These values
+     place its visible handset at the Figma composition's intended bounds. */
+  bottom: 0;
+  left: 22%;
+  width: 57.5%;
+  height: auto;
+}
+
+.project-media__pagination {
+  position: absolute;
+  z-index: 3;
+  bottom: clamp(12px, 2.5cqw, 48px);
+  left: 50%;
+  display: flex;
+  min-height: calc(20 / 637 * 100cqw);
+  gap: calc(6 / 637 * 100cqw);
+  align-items: center;
+  padding: 0 calc(7 / 637 * 100cqw);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+  transform: translateX(-50%);
+}
+
+.project-media__pagination button {
+  position: relative;
+  width: calc(6 / 637 * 100cqw);
+  height: calc(6 / 637 * 100cqw);
+  flex: 0 0 auto;
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #bcbcbc;
+  cursor: pointer;
+  transition:
+    width 180ms cubic-bezier(0.77, 0, 0.175, 1),
+    height 180ms cubic-bezier(0.77, 0, 0.175, 1),
+    border-radius 180ms ease,
+    background-color 180ms ease;
+}
+
+.project-media__pagination button[aria-current="true"] {
+  width: calc(28 / 637 * 100cqw);
+  height: calc(6 / 637 * 100cqw);
+  border-radius: 999px;
+  overflow: hidden;
+  background: #c6c6c6;
+}
+
+.project-media__pagination button[aria-current="true"]::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--progress, 0%);
+  height: 100%;
+  border-radius: 999px;
+  background: #171717;
+  content: "";
+}
+
+.project-media__playback {
+  position: absolute;
+  z-index: 3;
+  right: clamp(12px, 2.5cqw, 48px);
+  bottom: clamp(12px, 2.4cqw, 46px);
+  display: grid;
+  width: clamp(28px, 3.23cqw, 62px);
+  height: clamp(28px, 3.23cqw, 62px);
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  box-shadow: 0 5px 18px rgb(0 0 0 / 16%);
+  cursor: pointer;
+}
+
+.project-media__playback svg {
+  width: clamp(14px, 0.94cqw, 18px);
+  height: clamp(14px, 0.94cqw, 18px);
+  fill: currentColor;
+}
+
+.project-media__playback:focus-visible {
+  outline: 2px solid var(--accent-yellow);
+  outline-offset: 3px;
+}
+
+.project-media__playback:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.project-media__pagination button:focus-visible {
+  outline: 2px solid var(--cutting-green);
+  outline-offset: 2px;
+}
+
+.editorial-project__content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.editorial-project__content h3 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.0256em;
+  line-height: normal;
+}
+
+.editorial-project__details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editorial-project .project-tags {
+  gap: 6px;
+  margin: 0;
+}
+
+.editorial-project .project-tag {
+  gap: 6px;
+  padding: 3px 10px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.editorial-project .project-tag__icon {
+  width: 14px;
+  height: 14px;
+}
+
+.editorial-project .project-meta__summary {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 18px;
+  line-height: normal;
+  text-wrap: pretty;
+}
+
+.editorial-project .project-links {
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.editorial-project .project-link {
+  gap: 8px;
+  padding: 7px 14px;
+  background: #5d5b53;
+  color: #eae3d5;
+  font-size: 15px;
+  line-height: normal;
+}
+
+@media (max-width: 900px) {
+  .selected-work .project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .project-column {
+    display: contents;
+  }
+
+  .editorial-project--puplar-mobile { order: 1; }
+  .editorial-project--puplar-dashboard { order: 2; }
+  .editorial-project--ledger { order: 3; }
+  .editorial-project--bridge { order: 4; }
+  .editorial-project--dash { order: 5; }
+  .editorial-project--continuity { order: 6; }
+
+  .project-media--mobile {
+    aspect-ratio: 637 / 600;
+  }
+
+  .project-media--desktop {
+    aspect-ratio: 637 / 398;
+  }
+
+  .project-media--bridge {
+    aspect-ratio: 637 / 650;
+  }
+
+  .project-media--ledger {
+    aspect-ratio: 637 / 474;
+  }
+
+  .project-media--dash {
+    aspect-ratio: 637 / 600;
+  }
+
+  .project-media--continuity {
+    aspect-ratio: 637 / 398;
+  }
+
+  .project-media__pagination {
+    bottom: clamp(12px, 2.4cqw, 24px);
+  }
+
+  .project-media__playback {
+    right: clamp(12px, 2.5cqw, 24px);
+    bottom: clamp(12px, 2.4cqw, 20px);
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 620px) {
+  .intro__actions {
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 36px;
+  }
+
+  .availability-cta {
+    min-height: 52px;
+    padding: 13px 16px;
+    font-size: 18px;
+  }
+
+  .intro__actions .social-links__item:first-child .social-links__tooltip {
+    left: 0;
+    transform: translate(0, 4px);
+  }
+
+  .intro__actions .social-links__item:first-child:hover .social-links__tooltip,
+  .intro__actions .social-links__item:first-child:focus-visible .social-links__tooltip {
+    transform: translate(0, 0);
+  }
+
+  .intro__actions .social-links__item:last-child .social-links__tooltip {
+    right: 0;
+    left: auto;
+    transform: translate(0, 4px);
+  }
+
+  .intro__actions .social-links__item:last-child:hover .social-links__tooltip,
+  .intro__actions .social-links__item:last-child:focus-visible .social-links__tooltip {
+    transform: translate(0, 0);
+  }
+
+  .selected-work {
+    margin-top: 76px;
+  }
+
+  .selected-work h2 {
+    font-size: 30px;
+  }
+
+  .about__title {
+    font-size: 30px;
+  }
+
+  .selected-work .project-list {
+    margin-top: 28px;
+  }
+
+  .project-media__pagination {
+    bottom: 12px;
+    height: 36px;
+    min-height: 36px;
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .project-media__pagination button {
+    width: 10px;
+    height: 10px;
+  }
+
+  .project-media__pagination button[aria-current="true"] {
+    width: 48px;
+    height: 10px;
+  }
+
+  .project-media__playback,
+  .project-media--bridge .project-media__playback {
+    right: 12px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .project-media__playback svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .editorial-project__content h3 {
+    font-size: 20px;
+  }
+
+  .editorial-project .project-meta__summary {
+    font-size: 17px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .availability-cta {
+    animation: none;
+    background-position: 0% 100%, 100% 0%, 50% 100%, 0 0;
+  }
+
+  .availability-cta::before {
+    animation: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

@@ -1,5 +1,4 @@
 import { FooterEmail } from "./FooterEmail";
-import { FooterWordmark } from "./FooterWordmark";
 import Link from "next/link";
 import { currentChangelogEntry } from "@/data/changelog";
 
@@ -86,15 +85,13 @@ export function SiteFooter() {
         </div>
 
         <div className="site-footer__bottom">
-          <span className="site-footer__copy">&copy; 2026</span>
+          <span className="site-footer__copy">&copy; 2026 Beck Kanno</span>
           <span className="site-footer__made">
             Made With
             <HeartIcon />
           </span>
         </div>
       </div>
-
-      <FooterWordmark />
     </footer>
   );
 }

@@ -3,12 +3,10 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 
-type ThemeMode = "auto" | "light" | "dark" | "studio";
+type ThemeMode = "light" | "dark" | "studio";
 
 const THEME_EVENT = "themepreferencechange";
-// "auto" temporarily disabled — Light is the default. Add "auto" back here
-// (and to `options` + the layout no-flash script) to re-enable system mode.
-const MODES: ThemeMode[] = [/* "auto", */ "light", "dark", "studio"];
+const MODES: ThemeMode[] = ["light", "dark", "studio"];
 
 function readMode(): ThemeMode {
   if (typeof document === "undefined") return "light";
@@ -22,20 +20,14 @@ function subscribeMode(callback: () => void) {
 }
 
 const options: Array<{ mode: ThemeMode; label: string }> = [
-  // { mode: "auto", label: "Auto" }, // disabled for now — Light is the default
   { mode: "light", label: "Light" },
   { mode: "dark", label: "Dark" },
   { mode: "studio", label: "Studio" },
 ];
 
-// Per-mode disc icon: auto = crescent, light = sun, dark = moon, studio = ruler.
+// Per-mode disc icon: light = sun, dark = moon, studio = ruler.
 // Colours are baked from the supplied SVGs so the icon reads the same in any theme.
 const icons: Record<ThemeMode, { disc: string; fg: string; path: string }> = {
-  auto: {
-    disc: "#131c26",
-    fg: "#ece5d8",
-    path: "M24.833 15.832C24.096 21.124 28.938 25.89 34.168 25.167C34.222 24.787 34.2493 24.398 34.25 24C34.2501 22.8179 33.9962 21.6496 33.5055 20.5742C33.0148 19.4987 32.2987 18.5413 31.4057 17.7668C30.5127 16.9922 29.4637 16.4186 28.3297 16.0848C27.1957 15.751 26.0032 15.6648 24.833 15.832ZM24.033 14.449C24.6803 14.3165 25.3393 14.2499 26 14.25C28.5859 14.25 31.0658 15.2772 32.8943 17.1057C34.7228 18.9342 35.75 21.4141 35.75 24C35.7493 24.674 35.683 25.3297 35.551 25.967C34.641 30.409 30.711 33.75 26 33.75C23.4141 33.75 20.9342 32.7228 19.1057 30.8943C17.2772 29.0658 16.25 26.5859 16.25 24C16.25 19.289 19.591 15.36 24.033 14.449Z",
-  },
   light: {
     disc: "#f6f0e6",
     fg: "#0a0a0a",
@@ -56,21 +48,10 @@ const icons: Record<ThemeMode, { disc: string; fg: string; path: string }> = {
 // Zoom the glyphs in slightly (uniform across modes) so they read larger.
 const ICON_VIEWBOX = "8 6 36 36";
 
-function resolveTheme(mode: ThemeMode) {
-  if (mode !== "auto") return mode;
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-color-scheme: dark)").matches
-  ) {
-    return "dark";
-  }
-  return "light";
-}
-
 function applyTheme(mode: ThemeMode) {
   const root = document.documentElement;
   root.setAttribute("data-theme-pref", mode);
-  root.setAttribute("data-theme", resolveTheme(mode));
+  root.setAttribute("data-theme", mode);
 }
 
 export function ThemeToggle() {
@@ -93,9 +74,6 @@ export function ThemeToggle() {
     applyTheme(next);
     window.dispatchEvent(new Event(THEME_EVENT));
   };
-
-  // Auto disabled for now, so no OS-preference listener is needed. Re-add a
-  // matchMedia("(prefers-color-scheme: dark)") listener here to support "auto".
 
   // close on outside click / Escape
   useEffect(() => {

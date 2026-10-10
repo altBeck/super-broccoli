@@ -2,6 +2,14 @@ import { portfolioProjects } from "@/data/projects";
 import { ProjectBlock } from "./ProjectBlock";
 
 export function SelectedWork() {
+  const projectsBySlug = new Map(
+    portfolioProjects.map((project) => [project.slug, project]),
+  );
+  const columns = [
+    ["puplar-mobile", "ledger", "dash"],
+    ["puplar-dashboard", "bridge", "continuity"],
+  ];
+
   return (
     <section
       className="selected-work"
@@ -11,11 +19,15 @@ export function SelectedWork() {
       <h2 id="selected-work-title">Selected Work</h2>
 
       <div className="project-list">
-        {portfolioProjects.map((project) => (
-          <ProjectBlock
-            key={project.slug}
-            project={project}
-          />
+        {columns.map((column, columnIndex) => (
+          <div className="project-column" key={columnIndex}>
+            {column.map((slug) => {
+              const project = projectsBySlug.get(slug);
+              return project ? (
+                <ProjectBlock key={project.slug} project={project} />
+              ) : null;
+            })}
+          </div>
         ))}
       </div>
     </section>

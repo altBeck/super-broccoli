@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from "react";
 type RevealState = "static" | "waiting" | "revealed";
 
 /**
- * Gives the footer its single, quiet entrance: the name settles into the
- * fixed reference crop only once it reaches the viewport. Without JavaScript
- * (or when motion is reduced), it remains completely static.
+ * Gives the footer its single, quiet entrance: the complete blackletter
+ * signature settles into view only once it reaches the viewport. Without
+ * JavaScript (or when motion is reduced), it remains completely static.
  */
 export function FooterWordmark() {
   const wordmarkRef = useRef<HTMLDivElement>(null);
@@ -46,7 +46,7 @@ export function FooterWordmark() {
       data-reveal-state={revealState}
       aria-hidden="true"
     >
-      <span>Beck Kanno</span>
+      <span />
     </div>
   );
 }

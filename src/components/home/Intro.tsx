@@ -55,59 +55,65 @@ export function Intro() {
         >
           Bridge
         </a>
-        , who enjoys turning complex products into clear, scalable experiences
-        through strategy, systems &amp; craft.
+        . I design complex fintech and operational software, from product
+        strategy and UX architecture to build-ready interfaces.
       </p>
 
-      <div className="social-links" aria-label="Social links">
-        {socialLinks.map((link) => {
-          const external = link.href.startsWith("http");
-          const tooltipId = `social-tooltip-${link.label
-            .toLowerCase()
-            .replace(/\s+/g, "-")}`;
+      <div className="intro__actions">
+        <span className="availability-cta">
+          <span className="availability-cta__label">Available for projects</span>
+        </span>
 
-          return (
-            <a
-              key={link.label}
-              className="social-links__item"
-              href={link.href}
-              aria-label={link.label}
-              aria-describedby={tooltipId}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noreferrer" : undefined}
-            >
-              <svg
-                className="social-links__icon"
-                viewBox="0 0 24 24"
-                width={24}
-                height={24}
-                aria-hidden="true"
-                focusable="false"
+        <div className="social-links" aria-label="Social links">
+          {socialLinks.map((link) => {
+            const external = link.href.startsWith("http");
+            const tooltipId = `social-tooltip-${link.label
+              .toLowerCase()
+              .replace(/\s+/g, "-")}`;
+
+            return (
+              <a
+                key={link.label}
+                className="social-links__item"
+                href={link.href}
+                aria-label={link.label}
+                aria-describedby={tooltipId}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noreferrer" : undefined}
               >
-                {link.icon}
-              </svg>
-              <span id={tooltipId} className="social-links__tooltip" role="tooltip">
-                {link.tooltip}
-              </span>
-            </a>
-          );
-        })}
+                <svg
+                  className="social-links__icon"
+                  viewBox="0 0 24 24"
+                  width={24}
+                  height={24}
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  {link.icon}
+                </svg>
+                <span id={tooltipId} className="social-links__tooltip" role="tooltip">
+                  {link.tooltip}
+                </span>
+              </a>
+            );
+          })}
 
-        <CopyEmailButton
-          className="social-links__item"
-          tooltipId="social-tooltip-email"
-        >
-          <svg
-            className="social-links__icon"
-            viewBox="0 0 24 24"
-            width={24}
-            height={24}
-            aria-hidden="true"
-            focusable="false"
+          <CopyEmailButton
+            className="social-links__item"
+            tooltipId="social-tooltip-email"
           >
-            {mailIcon}
-          </svg>
-        </CopyEmailButton>
+            <svg
+              className="social-links__icon"
+              viewBox="0 0 24 24"
+              width={24}
+              height={24}
+              aria-hidden="true"
+              focusable="false"
+            >
+              {mailIcon}
+            </svg>
+          </CopyEmailButton>
+        </div>
       </div>
     </section>
   );

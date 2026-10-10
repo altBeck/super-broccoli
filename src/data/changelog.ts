@@ -27,6 +27,34 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-6-3",
+    version: "v0.6.3",
+    date: "2026-10-10",
+    dateLabel: "10 Oct 2026",
+    title: "A clearer close",
+    summary:
+      "Mobile gallery controls now read more clearly, while the footer ends with a cleaner, more considered sign-off.",
+    changes: [
+      { type: "Improvement", text: "Enlarged mobile carousel dots and the active progress bar for easier scanning." },
+      { type: "Improvement", text: "Simplified the footer sign-off to © 2026 Beck Kanno." },
+      { type: "Fix", text: "Restored comfortable bottom spacing to the footer." },
+    ],
+  },
+  {
+    id: "v0-6-2",
+    version: "v0.6.2",
+    date: "2026-10-10",
+    dateLabel: "10 Oct 2026",
+    title: "Puplar’s showcase, refined",
+    summary:
+      "The Puplar project previews now keep their intended composition, with carousel controls tuned to the supplied design references.",
+    changes: [
+      { type: "Fix", text: "Restored proportional scaling and the bottom crop of the Puplar Mobile mockup." },
+      { type: "Improvement", text: "Refined the Desktop carousel indicators with a full-height progress track and Figma-matched capsule styling." },
+      { type: "Improvement", text: "Kept carousel indicators in sync with the gallery image count and autoplay progress." },
+    ],
+  },
+  {
     id: "v0-6-1",
     version: "v0.6.1",
     date: "2026-09-07",

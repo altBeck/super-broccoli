@@ -97,9 +97,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// Default theme is Light. (Auto/system is disabled for now — re-enable by
-// restoring the prefers-color-scheme branch here and the "auto" option.)
-const themeScript = `(function(){try{var p=localStorage.getItem('theme');if(p!=='light'&&p!=='dark'&&p!=='studio')p='light';var d=document.documentElement;d.setAttribute('data-theme',p);d.setAttribute('data-theme-pref',p);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();`;
+const themeScript = `(function(){try{var p=localStorage.getItem('theme');if(p!=='light'&&p!=='dark'&&p!=='studio')p='light';var d=document.documentElement;d.setAttribute('data-theme',p);d.setAttribute('data-theme-pref',p);}catch(e){document.documentElement.setAttribute('data-theme','light');document.documentElement.setAttribute('data-theme-pref','light');}})();`;
 
 export default function RootLayout({
   children,
