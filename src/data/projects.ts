@@ -188,7 +188,7 @@ export const portfolioProjects: Project[] = [
     ],
     links: [
       {
-        href: "https://continuity-amber.vercel.app",
+        href: "https://readcontinuity.app/",
         label: "Visit Platform",
       },
     ],
