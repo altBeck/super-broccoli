@@ -33,7 +33,13 @@ const lightboxBlurLayers: Array<{ blur: number; mask: string }> = [
 type GalleryDirection = -1 | 1;
 
 function getGallerySource(item: GalleryItem) {
-  return typeof item === "object" && "kind" in item ? item.src : item;
+  return typeof item === "object" ? item.src : item;
+}
+
+function getGalleryAlt(item: GalleryItem, project: Project, index: number) {
+  return typeof item === "object" && "alt" in item
+    ? item.alt
+    : `${project.title} preview ${index + 1}`;
 }
 
 const lightboxSlideVariants = {
@@ -156,6 +162,10 @@ export function ProjectGallery({ project }: { project: Project }) {
     selectedIndex === null
       ? null
       : getGallerySource(project.gallery[selectedIndex]);
+  const selectedAlt =
+    selectedIndex === null
+      ? ""
+      : getGalleryAlt(project.gallery[selectedIndex], project, selectedIndex);
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     if (event.touches.length !== 1) return;
@@ -220,7 +230,7 @@ export function ProjectGallery({ project }: { project: Project }) {
             >
               <Image
                 src={image}
-                alt={`${project.title} preview ${index + 1}`}
+                alt={getGalleryAlt(item, project, index)}
                 fill
                 sizes="(max-width: 820px) 100vw, 40vw"
                 unoptimized={animated}
@@ -333,7 +343,7 @@ export function ProjectGallery({ project }: { project: Project }) {
               >
                 <Image
                   src={selectedImage}
-                  alt={`${project.title} preview ${(selectedIndex ?? 0) + 1}`}
+                  alt={selectedAlt}
                   fill
                   sizes="(max-width: 820px) 94vw, 90vw"
                   unoptimized={typeof selectedImage === "string"}

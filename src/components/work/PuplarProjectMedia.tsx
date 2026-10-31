@@ -10,7 +10,12 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from "react";
-import type { ComposedGalleryItem, GalleryItem, Project } from "@/data/projects";
+import type {
+  ComposedGalleryItem,
+  GalleryImage,
+  GalleryItem,
+  Project,
+} from "@/data/projects";
 import puplarBackground from "@/images/projects/puplar-mobile/puplar-bg-image.webp";
 import puplarPhone from "@/images/projects/puplar-mobile/puplar-mobile-1.webp";
 
@@ -20,6 +25,10 @@ function isComposedGalleryItem(
   item: GalleryItem,
 ): item is ComposedGalleryItem {
   return typeof item === "object" && "kind" in item;
+}
+
+function isGalleryImage(item: GalleryItem): item is GalleryImage {
+  return typeof item === "object" && !("kind" in item) && "alt" in item;
 }
 
 function ProjectSlide({
@@ -33,6 +42,20 @@ function ProjectSlide({
   activeIndex: number;
   slideCount: number;
 }) {
+  if (isGalleryImage(item)) {
+    return (
+      <div className="project-media__asset-frame">
+        <Image
+          src={item.src}
+          alt={item.alt}
+          fill
+          sizes="(max-width: 900px) 100vw, 50vw"
+          className="project-media__image"
+        />
+      </div>
+    );
+  }
+
   if (isComposedGalleryItem(item)) {
     if (item.kind === "dash-device") {
       return (

@@ -45,6 +45,11 @@ export type ProjectLink = {
   label: string;
 };
 
+export type GalleryImage = {
+  src: StaticImageData | string;
+  alt: string;
+};
+
 export type ComposedGalleryItem = {
   kind: "dash-device" | "continuity-desktop" | "continuity-mobile-pair";
   src: StaticImageData | string;
@@ -54,7 +59,11 @@ export type ComposedGalleryItem = {
   secondaryAlt?: string;
 };
 
-export type GalleryItem = StaticImageData | string | ComposedGalleryItem;
+export type GalleryItem =
+  | StaticImageData
+  | string
+  | GalleryImage
+  | ComposedGalleryItem;
 
 export type Project = {
   title: string;
@@ -194,7 +203,10 @@ export const portfolioProjects: Project[] = [
       },
     ],
     gallery: [
-      continuityWebGraphic,
+      {
+        src: continuityWebGraphic,
+        alt: "Continuity logo with a purple geometric mark and the Continuity wordmark on a dark gradient background",
+      },
       {
         kind: "continuity-desktop",
         src: continuityDiscoverySearch,
