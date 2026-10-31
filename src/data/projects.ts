@@ -16,6 +16,7 @@ import continuityConnectedReading from "@/images/projects/continuity/connected-r
 import continuityDiscoverySearch from "@/images/projects/continuity/discovery-search.webp";
 import continuityLibraryDetail from "@/images/projects/continuity/library-detail.webp";
 import continuityLibrary from "@/images/projects/continuity/library.webp";
+import continuityWebGraphic from "@/images/projects/continuity/continuity-web-graphic.png";
 import dashBackground from "@/images/projects/dash/dash-background.webp";
 import dashOrganisationalCommute from "@/images/projects/dash/organisational-commuting.webp";
 import dashRideBooking from "@/images/projects/dash/ride-booking.webp";
@@ -193,6 +194,7 @@ export const portfolioProjects: Project[] = [
       },
     ],
     gallery: [
+      continuityWebGraphic,
       {
         kind: "continuity-desktop",
         src: continuityDiscoverySearch,
