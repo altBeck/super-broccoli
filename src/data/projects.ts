@@ -81,7 +81,7 @@ export const portfolioProjects: Project[] = [
     slug: "puplar-mobile",
     meta: "Mobile product design",
     summary:
-      "As Product Designer, I redesigned Puplar's mobile experience across crypto, local currencies, transfers, and virtual cards. I reworked its navigation, transaction flows, and visual language to make managing money simpler and more consistent.",
+      "I redesigned Puplar’s mobile experience, simplifying navigation and transactions across crypto, local currencies, and virtual cards. Following its release, the app received 4.5 stars on Google Play and 5.0 stars on the App Store, with users specifically praising its clean interface and ease of navigation.",
     tags: [
       { label: "Product", icon: "product" },
       { label: "Design System", icon: "design-system" },
@@ -104,7 +104,7 @@ export const portfolioProjects: Project[] = [
     slug: "puplar-dashboard",
     meta: "Web product design",
     summary:
-      "For Puplar's desktop experience, I designed a financial operations dashboard, bringing payments, accounts, customers, and transactions into one workspace. My work covered UX architecture, interaction design, and reusable components, making complex financial operations easier to navigate.",
+      "I designed Puplar’s financial operations dashboard, bringing payments, accounts, customers, and transactions into one workspace. I established a clearer information hierarchy and reusable interface patterns to simplify complex financial workflows and support more consistent operations.",
     tags: [
       { label: "Product", icon: "product" },
       { label: "Design System", icon: "design-system" },
