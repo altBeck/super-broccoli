@@ -27,6 +27,19 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-6-4",
+    version: "v0.6.4",
+    date: "2026-11-04",
+    dateLabel: "04 Nov 2026",
+    title: "Work that leads with impact",
+    summary:
+      "Puplar’s project descriptions now foreground the work and its outcomes with a more varied, confident editorial voice.",
+    changes: [
+      { type: "Improvement", text: "Reframed the Puplar Mobile description around the user experience and its store-rating outcome." },
+      { type: "Improvement", text: "Rewrote the Puplar Desktop description to lead with the unified operations workspace and its design principles." },
+    ],
+  },
+  {
     id: "v0-6-3",
     version: "v0.6.3",
     date: "2026-10-10",
