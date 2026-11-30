@@ -27,6 +27,18 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-6-5",
+    version: "v0.6.5",
+    date: "2026-11-30",
+    dateLabel: "30 Nov 2026",
+    title: "Selected Work, reordered",
+    summary:
+      "Continuity, Puplar Desktop, and Ledger now occupy their new positions across desktop and smaller screens.",
+    changes: [
+      { type: "Improvement", text: "Moved Continuity into Puplar Desktop’s former slot, Puplar Desktop into Ledger’s, and Ledger into Continuity’s." },
+    ],
+  },
+  {
     id: "v0-6-4",
     version: "v0.6.4",
     date: "2026-11-04",
