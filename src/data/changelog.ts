@@ -27,6 +27,19 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-7-3",
+    version: "v0.7.3",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "More room for mobile stat labels",
+    summary: "The Continuity overview stat labels use 15px type and the full card width on phones.",
+    caseStudyHref: "/work/continuity",
+    caseStudyLabel: "Read the Continuity case study",
+    changes: [
+      { type: "Improvement", text: "Let the stat labels wrap naturally across the full width of each card on phones." },
+    ],
+  },
+  {
     id: "v0-7-2",
     version: "v0.7.2",
     date: "2026-12-14",
