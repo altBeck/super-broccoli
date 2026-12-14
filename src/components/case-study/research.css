@@ -62,14 +62,20 @@
 .research-board[data-expanded="false"] { grid-template-columns: minmax(0,1fr); }
 .research-board[data-expanded="false"] .research-column--left,
 .research-board[data-expanded="false"] .research-column--right { display: none; }
-.research-board[data-expanded="false"] .research-column--centre { grid-column: 1; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; padding-top: 0; }
-.research-board[data-expanded="false"] .research-column--centre > * { margin: 0; }
+/* Collapsed, the four cards stack in two columns like a masonry wall, so every card
+   sits 16px below the one above it in both columns, whatever their heights. */
+.research-board[data-expanded="false"] .research-column--centre { grid-column: 1; display: block; columns: 2; column-gap: 16px; padding-top: 0; }
+.research-board[data-expanded="false"] .research-column--centre > * { margin: 0 0 16px; break-inside: avoid; }
+.research-board[data-expanded="false"] .research-column--centre > :last-child { margin-bottom: 0; }
 .research-show-all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; border: 0; border-radius: 999px; background: #1d1c22; color: #e6e4ec; font: 500 15px var(--font-aspekta), sans-serif; cursor: pointer; }
 .research-show-all:focus-visible { outline: 2px solid var(--card-link); outline-offset: 3px; }
 .research-method { margin: 14px 0 0; max-width: 680px; font-size: 13px; line-height: 1.6; color: var(--secondary); }
 
-.research-takeaway { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
-.research-takeaway p:last-child { margin-bottom: 0; }
+.research-takeaway { margin-top: 40px; }
+/* The two takeaway paragraphs sit side by side under one heading. */
+.research-takeaway-copy { display: flex; gap: 32px; }
+.research-takeaway-copy p { flex: 1 1 0; min-width: 0; }
+.research-takeaway .research-takeaway-copy p { margin-bottom: 0; }
 
 /* Medium: two balanced columns, no overlap. Cards flow centre, left, right. */
 @container board (max-width: 900px) {
@@ -87,5 +93,6 @@
   .research-card a { min-height: 32px; }
 }
 @media (max-width: 700px) {
-  .research-takeaway { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
+  .research-takeaway { margin-top: 44px; }
+  .research-takeaway-copy { flex-direction: column; gap: 16px; }
 }

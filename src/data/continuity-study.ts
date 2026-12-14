@@ -18,24 +18,6 @@ export const studyPrinciples = [
     clip: "story",
   },
   {
-    title: "A filter never hides a comic on a hunch",
-    body: "A filter should narrow only on what the catalogue actually knows. I’d rather it return nothing and say what it set aside than hide a comic on a hunch. A typed word can reorder results but never empty them.",
-    evidence: "Filtering Spider-Verse to TPB says 7 comics aren’t shown, and why",
-    clip: "filter",
-  },
-  {
-    title: "A fix for one comic has to work for all of them",
-    body: "I don’t fix one comic. Every fix is checked across the whole catalogue for comics with the same shape, and a fix written for one title gets rejected.",
-    evidence: "“squirrel girl” names both runs that share the title, and counts them together",
-    clip: "shared",
-  },
-  {
-    title: "The order comics came out isn’t the order to read them",
-    body: "Timeline and List can look different, but they always show the same reading order. When a route only follows release order, it says so, and comics released the same day are never called\u00a0interchangeable.",
-    evidence: "Spider-Verse reads the same in Timeline and List: Edge of Spider-Verse, then Amazing\u00a0Spider-Man",
-    clip: "order",
-  },
-  {
     title: "If it’s a guess, say so",
     body: "I’d rather the product admit a guess than hide one. Search says when a result is a near spelling, a route can mark a comic “may include”, and when the catalogue is down, search says it couldn’t answer.",
     evidence: "“spidr-verse” shows Spider-Verse, and says it did",

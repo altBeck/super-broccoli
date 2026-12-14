@@ -27,6 +27,23 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-7-5",
+    version: "v0.7.5",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "A shorter Continuity case study",
+    summary:
+      "The Continuity case study is about a fifth shorter, so a first read takes less time without losing the key decisions.",
+    caseStudyHref: "/work/continuity",
+    caseStudyLabel: "Read the Continuity case study",
+    changes: [
+      { type: "Improvement", text: "Cut repeated sections and trimmed the product rules from six to three." },
+      { type: "Improvement", text: "Replaced the reading-order paragraphs with a diagram of five real guide shapes and the removed By series view." },
+      { type: "Improvement", text: "Swapped a Captain America outcome for the 2,500+ automated tests that keep the product’s rules in place." },
+      { type: "Fix", text: "Research takeaways now sit side by side, and the research cards keep an even gap in both columns." },
+    ],
+  },
+  {
     id: "v0-7-4",
     version: "v0.7.4",
     date: "2026-12-14",

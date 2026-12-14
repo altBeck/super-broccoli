@@ -42,32 +42,31 @@ function PagesGlyph() {
   );
 }
 
-/** 15 of 15: one tester's Journey, every issue marked read. */
-function JourneyGlyph() {
+/** 2,500+ tests: a dense field of checks. */
+function TestsGlyph() {
   return (
     <svg viewBox="0 0 72 40" aria-hidden="true">
-      {Array.from({ length: 15 }, (_, i) => (
-        <rect key={i}  style={{ animationDelay: `${i * 0.04}s` }}
-          x={1 + (i % 5) * 14.4} y={1 + Math.floor(i / 5) * 13.4} width="11" height="11" rx="2.5" fill={ACCENT} />
+      {Array.from({ length: 40 }, (_, i) => (
+        <circle key={i} style={{ animationDelay: `${i * 0.025}s` }}
+          cx={3 + (i % 10) * 7.3} cy={5 + Math.floor(i / 10) * 10} r="2.4" fill={ACCENT} />
       ))}
     </svg>
   );
 }
 
-
 const outcomes = [
-  { glyph: <JourneyGlyph />, value: "15 of 15", label: "issues of Captain America on one tester’s Journey during a four-to-five-day test" },
   { glyph: <SearchGlyph />, value: "53", label: "results for “iron man by bendis”, up from 0 in the first build" },
   { glyph: <ScanGlyph />, value: "76 s", label: "to scan a local comic library, down from 186 s" },
   { glyph: <PagesGlyph />, value: "28 of 28", label: "benchmark pages Cinematic view reads without skipping\u00a0art" },
+  { glyph: <TestsGlyph />, value: "2,500+", label: "automated tests that keep the product’s rules\u00a0in\u00a0place" },
 ];
 
 const steps = [
-  { title: "Decide and write it down", body: "Each product call recorded with its reason, more than 160 of them, so the next session starts from my\u00a0rules.", tint: false },
-  { title: "Design in Figma", body: "Screens and states designed first. The Android Home was approved in Figma on 8\u00a0November.", tint: true },
-  { title: "Build with\u00a0agents", body: "Claude and Codex built in parallel branches, through 190 pull\u00a0requests.", tint: true },
-  { title: "Judge on a real phone", body: "All 111 Android betas were installed and checked at device size before moving on.", tint: true },
-  { title: "Stage the\u00a0release", body: "Local review, then Preview, then a release I approve. Nothing merges while any of the 2,500+ automated tests fail.", tint: false },
+  { title: "Decide and write it down", body: "160+ calls recorded with their reasons.", tint: false },
+  { title: "Design in Figma", body: "Screens and states before any code.", tint: true },
+  { title: "Build with\u00a0agents", body: "Claude and Codex, across 190 pull\u00a0requests.", tint: true },
+  { title: "Judge on a real phone", body: "Every Android beta checked on a device.", tint: true },
+  { title: "Stage the\u00a0release", body: "Local, then Preview, then my approval.", tint: false },
 ];
 
 const reflections = [
