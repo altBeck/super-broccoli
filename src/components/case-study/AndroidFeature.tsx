@@ -25,14 +25,14 @@ const chapters: Chapter[] = [
   {
     title: "Starting point",
     copy: [
-      "Readers arrive with comics they already own. Instead of starting from an empty shelf, Continuity starts from their folder: connect it once, and the comics on the device are recognized and grouped into series.",
+      "Readers arrive with comics they already own. Instead of starting from an empty shelf, Continuity starts from their folder: connect it once, and the comics on the device are recognised and grouped into series.",
       "Files stay where they are. Nothing is moved, copied, or uploaded.",
     ],
     image: libraryComics,
     scene: sceneMyComics,
     alt: "Continuity Android Library filtered to Comics: 161 comics, 29.1 GB on this device, grouped into series such as Absolute Superman, Doomquest, Hulk and Iron Man",
     label: "Your comics",
-    caption: "161 comics already on the phone, recognized and grouped into series.",
+    caption: "161 comics already on the phone, recognised and grouped into series.",
   },
   {
     title: "Actions",
