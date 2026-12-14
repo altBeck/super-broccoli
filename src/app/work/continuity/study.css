@@ -448,7 +448,7 @@ body:has(.case-study)::after { opacity: .075; }
 }
 
 /* Overview: who made it, and a way to try it */
-.case-study .study-claim { margin: -24px 0 28px; font-size: 20px; line-height: 1.5; color: var(--ink); }
+.case-study .study-claim { margin: -24px 0 28px; font-size: 20px; line-height: 1.5; color: #6b6775; }
 .study-try { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 56px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color .2s ease; }
 .study-try:hover { background: #3d3660; }
 .study-try:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -558,7 +558,9 @@ body:has(.case-study)::after { opacity: .075; }
 
 /* First screen: on laptop-height windows, cap the hero so the headline, claim and Try link
    show without scrolling. The artwork already bleeds off the bottom, so a shorter hero only crops it. */
-@media (min-width: 1101px) { .study-hero { height: min(41.458vw, max(380px, calc(100vh - 360px))); } }
+@media (min-width: 1101px) { .study-hero { height: min(41.458vw, max(340px, calc(100vh - 430px))); } }
+/* When the hero is shortened, keep the screens clear of the logo instead of sliding up under it */
+@media (min-width: 1101px) { .study-hero :is(.hero-desktop, .hero-detail, .hero-library) { top: max(23.6%, 7.6vw); } }
 
 /* Problem is now a single column: let it run the width of a paragraph. */
 .problem-columns > div:only-child { grid-column: 1 / -1; }
@@ -567,3 +569,5 @@ body:has(.case-study)::after { opacity: .075; }
 .study-explore-copy .study-decision h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
 .study-explore-copy .study-decision p { margin: 0; font-size: 18px; line-height: 26px; }
 @media (max-width: 700px) { .study-explore-copy .study-decision p { font-size: 17px; line-height: 25px; } }
+/* The overview headline fills the column like the claim under it, instead of balancing its lines */
+.case-study #overview > h1 { text-wrap: pretty; }
