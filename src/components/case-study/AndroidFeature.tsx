@@ -46,7 +46,7 @@ const chapters: Chapter[] = [
     caption: "11 of 12 read, and the next issue marked as on this device: progress and availability, shown apart.",
   },
   {
-    title: "Outcomes",
+    title: "What readers get",
     copy: [
       "The Library connects Reading, Comics, Journeys, Saved, Following, and History. Device checks also confirmed that the Reader reopened at the saved page without flashing page one.",
       "Comic artwork leads the visual system. Full-page reading is the default, with Cinematic reading available as an option.",
