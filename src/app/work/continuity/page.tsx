@@ -10,7 +10,7 @@ import { StudyNumbers, StudyPrinciples } from "@/components/case-study/StudyFact
 import { MoreWork, StudyOutcomes, StudyProcess, StudyReflection } from "@/components/case-study/StudyClose";
 import { RouteShapes } from "@/components/case-study/RouteShapes";
 import "./study.css";
-export const metadata: Metadata = {title:"Continuity — A reader’s next chapter", description:"Designing comic discovery, reading journeys, and a place to return to. A product design case study by Beck Kanno.", alternates:{canonical:"/work/continuity"}, robots:{index:false,follow:false}};
+export const metadata: Metadata = {title:"Continuity — A reader’s next chapter", description:"Designing comic discovery, reading journeys, and a place to return to. A product design case study by Beck Kanno.", alternates:{canonical:"/work/continuity"}};
 const root = "/case-studies/continuity/";
 function Heading({children}: {number:string;label:string;children:React.ReactNode}) {return <header className="study-heading"><h2>{children}</h2></header>;}
 export default function ContinuityStudy() {return <main className="case-study">

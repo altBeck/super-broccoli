@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...["/work/puplar-mobile", "/work/puplar-desktop"].map((path) => ({
+    ...["/work/continuity", "/work/puplar-mobile", "/work/puplar-desktop"].map((path) => ({
       url: `${SITE_URL}${path}`,
       lastModified: "2026-12-14",
       changeFrequency: "yearly" as const,
