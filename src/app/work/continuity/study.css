@@ -243,7 +243,7 @@ body:has(.case-study)::after { opacity: .075; }
 .study-heading h2 { font-size: clamp(26px,2.5vw,36px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: var(--ink); }
 .study-heading h2 em { font-weight: 600; letter-spacing: inherit; color: var(--muted-copy); }
 
-/* Overview facts and stats share column widths. */
+/* Overview facts and stats share column widths on wider screens. */
 .study-facts, .study-numbers dl {
   display: grid;
   grid-template-columns: minmax(0,318fr) minmax(0,295fr) minmax(0,243fr);
@@ -294,9 +294,10 @@ body:has(.case-study)::after { opacity: .075; }
   }
   .case-study .study-intro { font-size: 18px; margin-bottom: 32px; }
   .study-heading { padding-top: 0; margin-bottom: 24px; }
-  .study-facts, .study-numbers dl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 20px; }
-  .study-facts > div:last-child, .study-numbers dl > div:last-child { grid-column: 1 / -1; }
+  .study-facts { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 20px; }
+  .study-facts > div:last-child { grid-column: 1 / -1; }
   .study-facts dt, .study-facts dd { font-size: 17px; }
+  .study-numbers dl { grid-template-columns: minmax(0,1fr); gap: 24px; }
   #overview .study-numbers dd { font-size: clamp(26px,8vw,32px); }
   .problem-columns h3, .research-takeaway h3 { font-size: 18px; }
   .problem-columns p, .research-takeaway p { font-size: 17px; line-height: 25px; }
@@ -406,8 +407,8 @@ body:has(.case-study)::after { opacity: .075; }
 .chapter-feature-caption span::after { content: ". "; }
 .chapter-feature-caption p { display: inline; margin: 0; }
 
-.chapter-feature-aside { min-width: 0; height: 100%; }
-.chapter-feature-cards { position: sticky; top: 40px; max-height: calc(100vh - 44px); overflow-y: auto; display: flex; flex-direction: column; gap: 4px; scrollbar-width: thin; scrollbar-color: #e3dfd0 transparent; }
+.chapter-feature-aside { min-width: 0; }
+.chapter-feature-cards { display: flex; flex-direction: column; gap: 4px; }
 .case-study .chapter-feature-card { padding: 0; margin: 0; scroll-margin: 0; }
 .chapter-feature-card { border-radius: 4px; background: #f1eee3; transition: background-color 200ms cubic-bezier(.2,0,0,1); }
 .chapter-feature-card h3 { margin: 0; }
@@ -424,8 +425,6 @@ body:has(.case-study)::after { opacity: .075; }
 @media (prefers-reduced-motion: reduce) { .chapter-feature-card, .chapter-feature-icon, .chapter-feature-panel { transition: none; } }
 @media (max-width: 1100px) {
   .chapter-feature { grid-template-columns: 1fr; gap: 24px; }
-  .chapter-feature-aside { height: auto; }
-  .chapter-feature-cards { position: static; max-height: none; overflow: visible; }
 }
 @media (max-width: 700px) {
   .chapter-feature-stage { border-radius: 14px; aspect-ratio: .82; }

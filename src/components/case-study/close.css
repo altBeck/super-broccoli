@@ -29,12 +29,12 @@
 .close-more h2 { margin: 0 0 28px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
 .close-more ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; }
 .close-more a { display: block; color: inherit; text-decoration: none; }
-.close-more-image { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #eceae0; }
-.close-more-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.2,0,0,1); }
+.close-more .close-more-image { position: relative; aspect-ratio: 637 / 650; overflow: hidden; border-radius: 12px; }
+.close-more-image > div { transition: transform 400ms cubic-bezier(.2,0,0,1); }
 .close-more span { display: block; margin-top: 16px; font-size: 14px; color: var(--label); }
 .close-more h3 { margin: 6px 0 0; font-size: 22px; font-weight: 500; line-height: 1.35; letter-spacing: -.02em; color: var(--ink); }
 .close-more a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 12px; }
-@media (hover: hover) { .close-more a:hover img { transform: scale(1.02); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .close-more a:hover .close-more-image > div { transform: scale(1.02); } }
 
 /* Glyphs replay gently, like the reference metrics. */
 @media (prefers-reduced-motion: no-preference) {

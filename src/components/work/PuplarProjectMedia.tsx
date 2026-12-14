@@ -19,8 +19,7 @@ import type {
 } from "@/data/projects";
 import Link from "next/link";
 import { projectHover } from "./ProjectHoverLabel";
-import puplarBackground from "@/images/projects/puplar-mobile/puplar-bg-image.webp";
-import puplarPhone from "@/images/projects/puplar-mobile/puplar-mobile-1.webp";
+import { PuplarMobileComposition } from "./PuplarMobileComposition";
 
 const SLIDE_DURATION = 5000;
 
@@ -240,23 +239,7 @@ export function PuplarProjectMedia({ project }: { project: Project }) {
       onPointerLeave={() => projectHover.hide()}
     >
       {isMobileProject ? (
-        <div className="puplar-mobile-composition">
-          <Image
-            className="puplar-mobile-composition__background"
-            src={puplarBackground}
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 900px) 100vw, 50vw"
-          />
-          <Image
-            className="puplar-mobile-composition__phone"
-            src={puplarPhone}
-            alt="Puplar mobile app showing balances, crypto actions, and a portfolio"
-            priority
-            sizes="(max-width: 900px) 58vw, 28vw"
-          />
-        </div>
+        <PuplarMobileComposition priority />
       ) : (
         <AnimatePresence initial={false} mode="sync">
           <motion.div

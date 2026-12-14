@@ -1,7 +1,7 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
+import { PuplarMobileComposition } from "@/components/work/PuplarMobileComposition";
 import bridge from "@/images/projects/breeze/01.png";
-import puplarMobile from "@/images/hero-img/puplar-mobile-hero.png";
 import "./close.css";
 
 // The close-out of a case study: outcomes, how it was built, reflection and more work.
@@ -76,18 +76,35 @@ const reflections = [
   { title: "What I’d keep", body: "Freezing the cover pipeline on 12 October. Accounts, Journeys and the Reader mattered more than more covers." },
 ];
 
-const moreWork: { href: string; image: StaticImageData; alt: string; meta: string; title: string }[] = [
+const moreWork = [
   {
     href: "/#project-bridge",
-    image: bridge,
-    alt: "Bridge trade finance product interface",
+    preview: (
+      <div className="close-more-image project-media--bridge">
+        <div className="project-media__asset-frame">
+          <Image
+            src={bridge}
+            alt="Bridge trade finance product interface"
+            fill
+            sizes="(max-width: 700px) 100vw, 444px"
+            className="project-media__image"
+          />
+        </div>
+      </div>
+    ),
     meta: "Bridge, Breeze · Trade technology",
     title: "Trade finance, document governance and compliance across Express, Vault and Radar",
   },
   {
     href: "/#project-puplar-mobile",
-    image: puplarMobile,
-    alt: "Puplar mobile app showing balances, crypto actions and a portfolio",
+    preview: (
+      <div className="close-more-image project-media--mobile">
+        <PuplarMobileComposition
+          backgroundSizes="(max-width: 700px) 100vw, 444px"
+          phoneSizes="(max-width: 700px) 58vw, 256px"
+        />
+      </div>
+    ),
     meta: "Puplar · Mobile product design",
     title: "Crypto, local currencies and virtual cards, made simple to manage on a phone",
   },
@@ -150,9 +167,7 @@ export function MoreWork() {
         {moreWork.map((item) => (
           <li key={item.href}>
             <Link href={item.href}>
-              <div className="close-more-image">
-                <Image src={item.image} alt={item.alt} sizes="(max-width: 700px) 100vw, 40vw" />
-              </div>
+              {item.preview}
               <span>{item.meta}</span>
               <h3>{item.title}</h3>
             </Link>

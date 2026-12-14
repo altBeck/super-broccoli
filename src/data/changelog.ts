@@ -27,6 +27,23 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-7-2",
+    version: "v0.7.2",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "Case study layout and carousel fixes",
+    summary:
+      "The Continuity case study reads more smoothly on phones, and the Selected Work carousels have their original controls back.",
+    caseStudyHref: "/work/continuity",
+    caseStudyLabel: "Read the Continuity case study",
+    changes: [
+      { type: "Improvement", text: "Stacked the three overview stats at full width on phones." },
+      { type: "Improvement", text: "Reframed the Bridge and Puplar previews in matching image containers under More work." },
+      { type: "Fix", text: "The Android image and its cards scroll together, and selecting a card still switches the image." },
+      { type: "Fix", text: "Restored the slim carousel progress bar and evenly spaced dots on touch screens." },
+    ],
+  },
+  {
     id: "v0-7-1",
     version: "v0.7.1",
     date: "2026-12-14",
