@@ -574,6 +574,10 @@ button {
   }
 }
 
+.home-mobile-title {
+  display: none;
+}
+
 .hero-label {
   position: relative;
   width: min(calc(100% - 32px), var(--hero-max));
@@ -1986,6 +1990,14 @@ button {
 
   .page-shell {
     padding-top: 84px;
+  }
+
+  .hero-label {
+    display: none;
+  }
+
+  .home-mobile-title {
+    display: block;
   }
 
   .cutting-mat {

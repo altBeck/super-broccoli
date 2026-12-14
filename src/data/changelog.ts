@@ -27,6 +27,17 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-7-4",
+    version: "v0.7.4",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "A shorter mobile homepage",
+    summary: "The homepage opens with the introduction on phones.",
+    changes: [
+      { type: "Improvement", text: "Temporarily hid the orange hero on screens 620px wide or narrower." },
+    ],
+  },
+  {
     id: "v0-7-3",
     version: "v0.7.3",
     date: "2026-12-14",

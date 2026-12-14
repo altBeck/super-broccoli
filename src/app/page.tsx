@@ -18,6 +18,7 @@ export default function HomePage() {
       <CuttingMatNav />
       <main id="main-content">
         <HeroLabel />
+        <h1 className="home-mobile-title sr-only">Product Designer</h1>
         <div className="content-shell">
           <Intro />
           <SelectedWork />
