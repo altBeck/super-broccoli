@@ -27,6 +27,20 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-7-1",
+    version: "v0.7.1",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "Larger case study headings on mobile",
+    summary:
+      "The Continuity case study has larger chapter headings and a more prominent closing line on phones.",
+    caseStudyHref: "/work/continuity",
+    caseStudyLabel: "Read the Continuity case study",
+    changes: [
+      { type: "Improvement", text: "Enlarged the main headings and closing line on mobile, with wrapping that fits narrow screens." },
+    ],
+  },
+  {
     id: "v0-7-0",
     version: "v0.7.0",
     date: "2026-12-14",

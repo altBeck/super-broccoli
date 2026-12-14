@@ -135,7 +135,6 @@
   .study-body { width: auto; margin: 0 clamp(20px,5vw,24px); padding: 0; }
   .study-body section { padding-top: 75px; scroll-margin-top: 28px; }
   #overview > .eyebrow, #overview > h1, .study-lead, .body-copy, .question-grid, .study-split, .evidence-flow, .android-layout, .feedback-title, .media-note, .outcome-list { margin-left: 0; }
-  .case-study h1 { font-size: 46px; }
   .study-lead { font-size: 19px; margin-bottom: 40px; }
   .overview-detail { display: flex; flex-direction: column-reverse; gap: 36px; margin-bottom: 55px; }
   .overview-detail > .body-copy { font-size: 25px; }
@@ -145,7 +144,6 @@
   .study-summary p { font-size: 23px; margin-top: 12px; }
   .study-heading { display: block; padding-top: 30px; }
   .study-heading .eyebrow { margin-bottom: 22px; }
-  .study-heading h2 { font-size: 41px; }
   .body-copy { font-size: 18px; margin-top: 28px; margin-bottom: 36px; }
   .question-grid { grid-template-columns: 1fr; gap: 20px; margin-block: 40px; }
   .question-grid h3 { margin-top: 16px; }
@@ -282,10 +280,20 @@ body:has(.case-study)::after { opacity: .075; }
   .problem-columns > div:last-child { grid-column: 1 / -1; max-width: 50%; }
 }
 @media (max-width: 700px) {
-  .case-study h1 { font-size: 26px; margin-bottom: 20px; }
+  .case-study {
+    --study-mobile-heading-size: clamp(2rem, 10vw, 3rem);
+  }
+  .case-study :is(h1, .study-heading h2, .study-principles-intro h3, .study-ending > p) {
+    font-size: var(--study-mobile-heading-size);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+  .case-study #overview > h1 {
+    font-size: calc(var(--study-mobile-heading-size) + .25rem);
+    margin-bottom: 20px;
+  }
   .case-study .study-intro { font-size: 18px; margin-bottom: 32px; }
   .study-heading { padding-top: 0; margin-bottom: 24px; }
-  .study-heading h2 { font-size: 26px; }
   .study-facts, .study-numbers dl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 20px; }
   .study-facts > div:last-child, .study-numbers dl > div:last-child { grid-column: 1 / -1; }
   .study-facts dt, .study-facts dd { font-size: 17px; }
@@ -366,7 +374,6 @@ body:has(.case-study)::after { opacity: .075; }
   .outcome-list { grid-template-columns: 1fr; gap: 24px; }
   .outcome-list p { font-size: 18px; }
   .study-ending { padding: 72px 0 130px; }
-  .study-ending > p { font-size: 26px; }
 }
 
 /* Product recordings */

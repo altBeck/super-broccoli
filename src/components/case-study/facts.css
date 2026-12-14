@@ -29,7 +29,6 @@
   .study-numbers dt { font-size: 14px; }
   .study-principles { margin-top: 60px; }
   .study-principles-intro { margin-bottom: 24px; }
-  .study-principles-intro h3 { font-size: 26px; }
   .study-principles-intro p, .study-principles li p { font-size: 17px; line-height: 25px; }
   .study-principles ol { grid-template-columns: 1fr; gap: 12px; }
   .study-principles li { padding: 22px; border-radius: 14px; }
