@@ -96,7 +96,7 @@ export function ResearchDiscussions() {
       </figure>
 
       <div className="research-takeaway">
-        <div><h3>What I took from it</h3><p>These accounts point to a gap between finding a comic and following a story. Unclear entry points, scattered reading orders, weak search and manual tracking leave readers doing the connecting work.</p></div>
+        <div><h3>What I took from it</h3><p>These accounts point to a gap between finding a comic and following a story. Unclear entry points, scattered reading orders, weak search and manual tracking leave readers doing the connecting work.</p><p>Conversations with experienced readers in the GetComics community added the collector’s side: reading-list formats, completeness and metadata accuracy. That helped separate what newcomers struggle with from what established collectors need.</p></div>
         <div><h3>The design response</h3><p>I designed Continuity to connect Search and Answers, Story Hubs with route choices, and Journeys with saved progress. Playlists and shareable lists, which two readers asked for, are still open questions. Whether the design reduces the work still needs testing with readers.</p></div>
       </div>
     </section>

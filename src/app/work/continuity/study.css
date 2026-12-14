@@ -477,8 +477,6 @@ body:has(.case-study)::after { opacity: .075; }
 .study-explore-copy p { margin: 0 0 16px; font-size: 18px; line-height: 1.55; color: var(--muted-copy); }
 .explore-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; margin-top: 32px; }
 .explore-row figure { margin: 0; min-width: 0; }
-.explore-shot { padding: 18px 18px 0; border-radius: 18px; background: #0e0c14; overflow: hidden; }
-.explore-shot img { display: block; width: 100%; height: auto; border-radius: 12px 12px 0 0; }
 .explore-row figcaption { padding-top: 12px; }
 .explore-row figcaption span { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
 .explore-row figcaption p { margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--label); }
@@ -486,8 +484,46 @@ body:has(.case-study)::after { opacity: .075; }
   .study-explore { margin: 48px 0; }
   .study-explore-copy h3 { font-size: 21px; }
   .study-explore-copy p { font-size: 16px; }
-  .explore-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * clamp(20px,5vw,24px)); padding: 0 clamp(20px,5vw,24px) 4px; scrollbar-width: none; }
+  .explore-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(20px,5vw,24px); margin-inline: calc(-1 * clamp(20px,5vw,24px)); padding: 0 clamp(20px,5vw,24px) 4px; scrollbar-width: none; }
   .explore-row::-webkit-scrollbar { display: none; }
   .explore-row figure { flex: 0 0 70%; scroll-snap-align: start; }
-  .explore-shot { padding: 12px 12px 0; border-radius: 14px; }
 }
+
+/* The problem: who it's for, the bet and the core loop */
+.study-audience, .study-loop { margin-top: 56px; }
+.study-audience h3, .study-loop h3, .study-free h3 { margin: 0 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; color: var(--ink); }
+.study-audience p, .study-loop-copy p, .study-free p { margin: 0 0 16px; font-size: 18px; line-height: 1.55; color: var(--muted-copy); }
+.study-levels { list-style: none; margin: 8px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; counter-reset: level; }
+.study-levels li { counter-increment: level; padding: 18px; border-radius: 12px; background: #f1eee3; display: flex; flex-direction: column; gap: 6px; }
+.study-levels li::before { content: "Level " counter(level); font-size: 13px; color: var(--label); }
+.study-levels b { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.study-levels span { font-size: 15px; line-height: 21px; color: var(--muted-copy); }
+.study-loop { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 40px; align-items: start; }
+.study-loop figure { margin: 0; }
+.study-loop-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.study-loop-steps li { position: relative; display: flex; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 12px; background: #f1eee3; }
+.study-loop-steps li + li::before { content: "↓"; position: absolute; top: -21px; left: 50%; transform: translateX(-50%); font-size: 15px; line-height: 20px; color: var(--label); }
+.study-loop-n { font-size: 18px; font-variant-numeric: tabular-nums; color: var(--label); min-width: 24px; }
+.study-loop-steps b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.3; }
+.study-loop-steps div span { display: block; font-size: 15px; line-height: 21px; color: var(--muted-copy); }
+.study-loop figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--label); }
+.study-free { margin: 32px 0 8px; }
+@media (max-width: 1100px) { .study-levels { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 1023px) { .study-loop { grid-template-columns: 1fr; gap: 24px; } }
+@media (max-width: 700px) {
+  .study-audience, .study-loop { margin-top: 40px; }
+  .study-audience h3, .study-loop h3, .study-free h3 { font-size: 21px; }
+  .study-audience p, .study-loop-copy p, .study-free p { font-size: 16px; }
+  .study-levels li { padding: 14px; }
+}
+
+/* Explorations use the Android chapter's phone frame (bezel, side keys, shadow), scaled to a
+   device 78% of the stage width. The Figma frames draw their own camera hole. */
+.explore-stage { display: block; container-type: inline-size; padding: 9% 0 10%; border-radius: 18px; background: #eeead7; overflow: hidden; }
+.explore-device { --bezel: 2.4cqw; position: relative; display: block; width: 78cqw; margin: 0 auto; padding: var(--bezel); border-radius: 11.8cqw; background: linear-gradient(145deg, #34343b 0%, #111114 45%, #26262c 100%); box-shadow: inset 0 0 0 .34cqw #4a4a53, inset 0 0 0 1.05cqw #0a0a0c, 0 .6cqw 1.3cqw rgb(30 26 20 / 18%), 0 5cqw 10cqw rgb(30 26 20 / 22%); }
+.explore-device::before, .explore-device::after { content: ""; position: absolute; right: -.95cqw; width: .95cqw; border-radius: 0 .6cqw .6cqw 0; background: linear-gradient(90deg, #202025, #3c3c44); }
+.explore-device::before { top: 19%; height: 8%; }
+.explore-device::after { top: 31%; height: 15%; }
+.explore-screen { display: block; overflow: hidden; border-radius: 9.5cqw; background: #000; }
+.explore-screen img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .explore-stage { border-radius: 14px; } }

@@ -8,10 +8,10 @@ export const chapters = [
   ["overview", "Overview"],
   ["problem", "The problem"],
   ["community-research", "Community research"],
-  ["built", "How I built it"],
   ["routes", "Choosing a route"],
   ["android", "Reading on Android"],
   ["feedback", "Learning from feedback"],
+  ["built", "How I built it"],
   ["outcomes", "Outcomes"],
   ["reflection", "Reflection"],
 ] as const;
