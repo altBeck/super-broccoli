@@ -562,3 +562,8 @@ body:has(.case-study)::after { opacity: .075; }
 
 /* Problem is now a single column: let it run the width of a paragraph. */
 .problem-columns > div:only-child { grid-column: 1 / -1; }
+/* The route decision reads as a result card, like the iPad retest */
+.study-explore-copy .study-decision { margin: 24px 0 0; }
+.study-explore-copy .study-decision h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.study-explore-copy .study-decision p { margin: 0; font-size: 18px; line-height: 26px; }
+@media (max-width: 700px) { .study-explore-copy .study-decision p { font-size: 17px; line-height: 25px; } }
