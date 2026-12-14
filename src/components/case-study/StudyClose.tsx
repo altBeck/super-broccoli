@@ -98,7 +98,7 @@ const moreWork = {
     title: "Trade finance, document governance and compliance across Express, Vault and Radar",
   },
   mobile: {
-    href: puplarStudies?.mobile ?? "/#project-puplar-mobile",
+    href: puplarStudies.mobile,
     preview: (
       <div className="close-more-image project-media--mobile">
         <PuplarMobileComposition
@@ -111,7 +111,7 @@ const moreWork = {
     title: "Crypto, local currencies and virtual cards, made simple to manage on a phone",
   },
   desktop: {
-    href: puplarStudies?.desktop ?? "/#project-puplar-dashboard",
+    href: puplarStudies.desktop,
     preview: (
       <div className="close-more-image project-media--desktop">
         <Image src={desktop} fill sizes="(max-width: 700px) 100vw, 444px" alt="Puplar dashboard on a laptop" />

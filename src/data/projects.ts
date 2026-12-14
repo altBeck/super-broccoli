@@ -82,7 +82,7 @@ export const portfolioProjects: Project[] = [
   {
     title: "Puplar – Mobile",
     slug: "puplar-mobile",
-    caseStudyHref: puplarStudies?.mobile,
+    caseStudyHref: puplarStudies.mobile,
     meta: "Mobile product design",
     summary:
       "I redesigned Puplar as it grew beyond virtual dollar cards. I developed the app’s visual identity and brought crypto, naira and dollar accounts into one wallet.",
@@ -106,7 +106,7 @@ export const portfolioProjects: Project[] = [
   {
     title: "Puplar – Desktop",
     slug: "puplar-dashboard",
-    caseStudyHref: puplarStudies?.desktop,
+    caseStudyHref: puplarStudies.desktop,
     meta: "Web product design",
     summary:
       "I designed Puplar’s business dashboard for finance and operations teams managing cross-border payments. They can track monthly volume, check a transfer and see which account or customer it belongs to.",
