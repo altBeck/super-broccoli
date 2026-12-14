@@ -561,4 +561,4 @@ body:has(.case-study)::after { opacity: .075; }
 @media (min-width: 1101px) { .study-hero { height: min(41.458vw, max(380px, calc(100vh - 360px))); } }
 
 /* Problem is now a single column: let it run the width of a paragraph. */
-.problem-columns > div:only-child:only-child { grid-column: 1 / -1; max-width: 720px; }
+.problem-columns > div:only-child { grid-column: 1 / -1; }
