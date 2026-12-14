@@ -44,11 +44,43 @@ export function CuttingMatBehavior() {
       }, IDLE_MS);
     };
 
+    const brandLink = header.querySelector<HTMLAnchorElement>('a[href="/"]');
+    const workLink = header.querySelector<HTMLAnchorElement>('a[href="/#work"]');
+    const aboutLink = header.querySelector<HTMLAnchorElement>('a[href="/#about-me"]');
+    let activeLink: HTMLAnchorElement | null = null;
+
+    const setActiveLink = (next: HTMLAnchorElement | null) => {
+      if (next === activeLink) return;
+      activeLink?.removeAttribute("aria-current");
+      next?.setAttribute("aria-current", next === brandLink ? "page" : "location");
+      activeLink = next;
+    };
+
+    const updateActiveLink = () => {
+      setActiveLink(window.location.pathname === "/"
+        ? window.location.hash === "#work"
+          ? workLink
+          : window.location.hash === "#about-me"
+            ? aboutLink
+            : window.location.hash === ""
+              ? brandLink
+              : null
+        : null);
+    };
+    updateActiveLink();
+
     const onScroll = () => {
       clearIdleTimer();
-      setHidden(window.scrollY > TOP_ZONE);
+      setHidden(!isEngaged() && window.scrollY > TOP_ZONE);
     };
-    const onPointerEnter = () => {
+    const onNavClick = (event: MouseEvent) => {
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href="/"], a[href^="/#"]');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const href = link.getAttribute("href");
+      setActiveLink(href === "/" ? brandLink : href === "/#work" ? workLink : href === "/#about-me" ? aboutLink : null);
+    };
+    const onPointerEnter = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
       pointerInside = true;
       revealAndStay();
     };
@@ -86,7 +118,10 @@ export function CuttingMatBehavior() {
       revealAndStay();
     };
 
+    window.addEventListener("hashchange", updateActiveLink);
+    window.addEventListener("popstate", updateActiveLink);
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onNavClick);
     header.addEventListener("pointerenter", onPointerEnter);
     header.addEventListener("pointerleave", onPointerLeave);
     header.addEventListener("pointerdown", onPointerDown);
@@ -98,7 +133,10 @@ export function CuttingMatBehavior() {
 
     return () => {
       clearIdleTimer();
+      window.removeEventListener("hashchange", updateActiveLink);
+      window.removeEventListener("popstate", updateActiveLink);
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onNavClick);
       header.removeEventListener("pointerenter", onPointerEnter);
       header.removeEventListener("pointerleave", onPointerLeave);
       header.removeEventListener("pointerdown", onPointerDown);

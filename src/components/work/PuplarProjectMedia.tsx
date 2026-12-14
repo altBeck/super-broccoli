@@ -9,6 +9,7 @@ import {
   useState,
   type CSSProperties,
   type KeyboardEvent,
+  type PointerEvent,
 } from "react";
 import type {
   ComposedGalleryItem,
@@ -16,6 +17,8 @@ import type {
   GalleryItem,
   Project,
 } from "@/data/projects";
+import Link from "next/link";
+import { projectHover } from "./ProjectHoverLabel";
 import puplarBackground from "@/images/projects/puplar-mobile/puplar-bg-image.webp";
 import puplarPhone from "@/images/projects/puplar-mobile/puplar-mobile-1.webp";
 
@@ -200,6 +203,18 @@ export function PuplarProjectMedia({ project }: { project: Project }) {
     [activeIndex, selectSlide, slideCount],
   );
 
+  // Cursor label (mouse only): the project's name, or "Read case study" where one
+  // exists. It steps aside over the carousel's own controls.
+  const hoverText = project.caseStudyHref ? "Read case study" : project.title;
+  const trackPointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    if ((event.target as Element).closest("button")) {
+      projectHover.hide();
+      return;
+    }
+    projectHover.show(hoverText, event.clientX, event.clientY);
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -220,6 +235,9 @@ export function PuplarProjectMedia({ project }: { project: Project }) {
       aria-label={`${project.title} project imagery`}
       tabIndex={slideCount > 1 ? 0 : undefined}
       onKeyDown={handleKeyDown}
+      onPointerEnter={trackPointer}
+      onPointerMove={trackPointer}
+      onPointerLeave={() => projectHover.hide()}
     >
       {isMobileProject ? (
         <div className="puplar-mobile-composition">
@@ -261,6 +279,16 @@ export function PuplarProjectMedia({ project }: { project: Project }) {
           </motion.div>
         </AnimatePresence>
       )}
+
+      {project.caseStudyHref ? (
+        // Pointer target only; keyboard users reach the case study from the card's link.
+        <Link
+          className="project-media__case-study"
+          href={project.caseStudyHref}
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+      ) : null}
 
       {slideCount > 1 ? (
         <div

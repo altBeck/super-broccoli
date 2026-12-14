@@ -1,9 +1,9 @@
+import { RESUME } from "@/data/links";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { DitheredImage } from "./DitheredImage";
 
 const GITHUB = "https://github.com/altBeck";
 const LINKEDIN = "https://linkedin.com/in/kanno-beck";
-const RESUME = "https://drive.google.com/file/d/1aHxPLyLBoWj1fThDj4QyoNZ93nR00pbh/view?usp=sharing";
 
 /** Document glyph for the resume button. */
 const FileIcon = () => (

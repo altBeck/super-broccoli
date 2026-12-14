@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { WorkTagIcon } from "@/components/home/WorkTagIcon";
 import { PuplarProjectMedia } from "./PuplarProjectMedia";
@@ -25,6 +26,11 @@ export function ProjectBlock({ project }: { project: Project }) {
           </ul>
 
           <p className="project-meta__summary">{project.summary}</p>
+          {project.caseStudyHref ? (
+            <Link className="project-link" href={project.caseStudyHref}>
+              Read case study ↗
+            </Link>
+          ) : null}
 
           {project.links?.length ? (
             <div className="project-links" aria-label={`${project.title} links`}>

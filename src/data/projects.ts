@@ -72,6 +72,8 @@ export type Project = {
   summary: string;
   tags: ProjectTag[];
   links?: ProjectLink[];
+  /** Internal case study route. When set, the card shows a hover overlay linking to it. */
+  caseStudyHref?: string;
   gallery: GalleryItem[];
 };
 
@@ -188,6 +190,7 @@ export const portfolioProjects: Project[] = [
   {
     title: "Continuity",
     slug: "continuity",
+    caseStudyHref: "/work/continuity",
     meta: "Spoiler-safe comic discovery and reading guidance",
     summary:
       "I'm designing and building Continuity, a spoiler-safe companion that helps comic readers discover stories and navigate complex reading orders. I lead the product end to end, from strategy and UX architecture to interface design and engineering, connecting discovery, reading intelligence, and guided reading journeys.",

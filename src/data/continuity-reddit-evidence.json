@@ -1,0 +1,134 @@
+{
+  "title": "The friction was real. So were the workarounds.",
+  "subtitle": "Readers were already asking for clearer starting points, dependable reading orders, and less manual effort.",
+  "sourcePolicy": "Public unsolicited Reddit comments; quotations preserved verbatim or as marked excerpts. Qualitative research, not representative demand or proof of willingness to pay.",
+  "verifiedOn": "2026-12-13",
+  "sources": [
+    "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/new_marvel_comics_app_screenshots/",
+    "https://www.reddit.com/r/AbsoluteUniverse/comments/1xoaim4/absoloute_green_arrow_was_my_first_ever_comic/",
+    "https://www.reddit.com/r/marvelcomics/comments/1t36ow4/how_do_you_start_to_read_comics_from_characters/",
+    "https://www.reddit.com/r/MarvelUnlimited/comments/1vblpdu/want_to_get_into_comics_but_dont_know_how/"
+  ],
+  "cards": [
+    {
+      "id": "newcomer-overload",
+      "author": "u/idk____potato",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "want to get into comics but don’t know how",
+      "quote": "i love the mcu in general, and i’ve wanted to start reading comics but there’s way too much to know where to start…",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1vblpdu/want_to_get_into_comics_but_dont_know_how/",
+      "painPoint": "Newcomer overwhelm",
+      "interpretation": "Readers can arrive from movies with no clear starting point; test character-led and intent-led guidance.",
+      "category": "Getting started",
+      "isExcerpt": true
+    },
+    {
+      "id": "missing-context",
+      "author": "u/niklausbr69",
+      "subreddit": "r/marvelcomics",
+      "thread": "How do you start to read comics from characters you haven't read yet?",
+      "quote": "I never know exactly where to start reading, and i don't feel like reading back from the 80's or anything that old",
+      "sourceUrl": "https://www.reddit.com/r/marvelcomics/comments/1t36ow4/how_do_you_start_to_read_comics_from_characters/",
+      "painPoint": "Fear of missing context",
+      "interpretation": "Entry points need clear prerequisites and reassurance about optional backstory.",
+      "category": "Getting started",
+      "isExcerpt": true
+    },
+    {
+      "id": "branching-next",
+      "author": "u/IMakeStupidChoice",
+      "subreddit": "r/AbsoluteUniverse",
+      "thread": "Absoloute Green Arrow was my first ever comic book run. What to do next?",
+      "quote": "My next question though, is how do I get into the other Absoloute comic runs? Is there an order to do this in? I really want to be able to understand the upcoming Justice Leauge book fully.",
+      "sourceUrl": "https://www.reddit.com/r/AbsoluteUniverse/comments/1xoaim4/absoloute_green_arrow_was_my_first_ever_comic/",
+      "painPoint": "Where to go after a first completed run",
+      "interpretation": "Help the reader branch from an existing interest, without inventing a mandatory chronology.",
+      "category": "Continuing",
+      "isExcerpt": false
+    },
+    {
+      "id": "website-hopping",
+      "author": "u/Exidose",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "Reading guides, god this is all i want, sick of having to go back and forth from a website list yada yada, just fucking get the whole event in one folder in order and we eating good.",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pe44p8m/",
+      "painPoint": "Constant switching between guide and reader",
+      "interpretation": "Test an uninterrupted reading sequence with transparent next issue transitions.",
+      "category": "Continuing",
+      "isExcerpt": false
+    },
+    {
+      "id": "missing-tie-ins",
+      "author": "u/hfdjl",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "And even the ones they have vary. Some have the issues in the actual order they should be read, others for events just have the main series, then tie-ins listed separately with no indication of which order they should all be read in",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pe60x1c/",
+      "painPoint": "Incomplete or unsequenced event guides",
+      "interpretation": "Validate cross-series order and distinguish required from optional tie-ins.",
+      "category": "Guide correctness",
+      "isExcerpt": false
+    },
+    {
+      "id": "search-guides",
+      "author": "u/Maxvexists",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "All I want is a better browser version, better search engine, and better reading guides/ collections",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pe40zy5/",
+      "painPoint": "Search and browser experience not meeting expectations",
+      "interpretation": "Search accuracy, filters, and public web guide usability are foundational.",
+      "category": "Discovery",
+      "isExcerpt": false
+    },
+    {
+      "id": "manual-checklists",
+      "author": "u/Earth513",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "But then what will I do with my massive nerdy Google sheet checklist that was painstakingly created by compiling various reading orders and cross referencing them for accuracy?!?!",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pebbdrr/",
+      "painPoint": "Manual cross-referencing and progress workarounds",
+      "interpretation": "Use canonical issue progress to reduce repeated manual tracking; playful comment is evidence of a workaround, not measured frustration.",
+      "category": "Continuing",
+      "isExcerpt": true
+    },
+    {
+      "id": "thematic-playlists",
+      "author": "u/Evilintheforest",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "I want playlists. So if you wanted to read something like best of doctor doom or hero first appearances or something you have them all right there for someone else to compile",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pe68s7h/",
+      "painPoint": "Finding thematic reading collections",
+      "interpretation": "Test editorial playlists with existing Guides before assuming a new content model.",
+      "category": "Discovery",
+      "isExcerpt": false
+    },
+    {
+      "id": "shareable-lists",
+      "author": "u/Ream",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "I want the same thing I’ve wanted for years and years - user created and shareable reading lists.",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pe6d677/",
+      "painPoint": "Readers want control over reading orders",
+      "interpretation": "Explore list import/private customization separately from public publishing and moderation.",
+      "category": "Advanced reader",
+      "isExcerpt": false
+    },
+    {
+      "id": "creator-run",
+      "author": "u/Wonderllama5",
+      "subreddit": "r/MarvelUnlimited",
+      "thread": "New Marvel Comics App Screenshots",
+      "quote": "For example, Ultimate Spider-Man by Brian Michael Bendis. An incredible run, but it's spread across so many different series & Annuals. The whole thing should be contained in one nicely formatted playlist, in reading order.",
+      "sourceUrl": "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/comment/pe4diz5/",
+      "painPoint": "Runs scattered across multiple titles and annuals",
+      "interpretation": "Preserve creator-run route structure and canonical sequencing.",
+      "category": "Guide correctness",
+      "isExcerpt": false
+    }
+  ]
+}

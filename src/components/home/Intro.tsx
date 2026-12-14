@@ -46,17 +46,15 @@ export function Intro() {
   return (
     <section className="intro" id="about" aria-label="About Beck">
       <p className="intro__copy">
-        Lead Product Designer at{" "}
+        I design, build and ship digital products. Currently leading product design at{" "}
         <a
           className="intro__accent"
-          href="https://bridgenetwork.trade"
+          href="https://bridgenetwork.trade/"
           target="_blank"
           rel="noreferrer"
         >
           Bridge
-        </a>
-        . I design complex fintech and operational software, from product
-        strategy and UX architecture to build-ready interfaces.
+        </a>.
       </p>
 
       <div className="intro__actions">

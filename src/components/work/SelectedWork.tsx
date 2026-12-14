@@ -1,5 +1,6 @@
 import { portfolioProjects } from "@/data/projects";
 import { ProjectBlock } from "./ProjectBlock";
+import { ProjectHoverLabel } from "./ProjectHoverLabel";
 
 export function SelectedWork() {
   const projectsBySlug = new Map(
@@ -30,6 +31,7 @@ export function SelectedWork() {
           </div>
         ))}
       </div>
+      <ProjectHoverLabel />
     </section>
   );
 }

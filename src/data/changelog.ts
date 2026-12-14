@@ -27,6 +27,25 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-7-0",
+    version: "v0.7.0",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "The Continuity case study",
+    summary:
+      "Continuity now has a full case study, from the reading-order problem to what shipped, how it was built, and what comes next.",
+    caseStudyHref: "/work/continuity",
+    caseStudyLabel: "Read the Continuity case study",
+    changes: [
+      { type: "Feature", text: "Added the Continuity case study, with screen recordings, community research, the eight product rules, and the Android reader." },
+      { type: "Feature", text: "Added a floating chapter nav that shows reading progress and opens to list every chapter, sized to stay clear of the copy." },
+      { type: "Feature", text: "Closed the case study with measured outcomes, a five-step build process, a reflection, and links to more work." },
+      { type: "Feature", text: "Added a shared cursor label that names each project as you move across Selected Work." },
+      { type: "Improvement", text: "Case study videos use the same white play and pause button as the project carousels." },
+      { type: "Improvement", text: "Simplified the theme toggle and the top navigation, and refreshed the intro and footer." },
+    ],
+  },
+  {
     id: "v0-6-5",
     version: "v0.6.5",
     date: "2026-11-30",

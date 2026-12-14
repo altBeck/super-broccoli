@@ -1,3 +1,5 @@
+import Image from "next/image";
+import board from "@/images/hero-img/board.jpg";
 import { FooterEmail } from "./FooterEmail";
 import Link from "next/link";
 import { currentChangelogEntry } from "@/data/changelog";
@@ -15,6 +17,7 @@ const HeartIcon = () => (
 export function SiteFooter() {
   return (
     <footer className="site-footer" aria-labelledby="footer-heading">
+      <Image className="site-footer__mat" src={board} alt="" fill sizes="100vw" />
       <h2 id="footer-heading" className="sr-only">
         Site footer
       </h2>
@@ -48,12 +51,6 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/#about-me">About</Link>
-              </li>
-              <li>
-                <span className="site-footer__soon">
-                  Gallery
-                  <span className="site-footer__pill">Coming Soon</span>
-                </span>
               </li>
               <li>
                 <Link href="/changelog" aria-label={`Changelog ${currentChangelogEntry.version}`}>

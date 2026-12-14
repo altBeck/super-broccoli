@@ -1,0 +1,88 @@
+/* Community research: heading and copy on the paper like every chapter;
+   the evidence itself is a dark, framed board, treated like the page's other media stages. */
+.community-research {
+  --board: #141318;
+  --board-edge: #2b2933;
+  --card-top: #26242c;
+  --card-bottom: #1d1c22;
+  --card-text: #e6e4ec;
+  --card-muted: #9a97a6;
+  --card-link: #7cc0ff;
+}
+.community-research h3 { font-weight: 500; }
+.research-lede { color: var(--secondary); }
+.research-lede strong { color: var(--ink); font-weight: 500; }
+
+/* The board: three columns, the centre a little wider for short posts.
+   Centre posts stagger inside their own column, so no card overlaps another. */
+.research-board-figure { margin: 0; container: board / inline-size; }
+.research-board { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); column-gap: 16px; align-items: start; padding: 28px; background: var(--board); border-radius: 18px; isolation: isolate; }
+.research-column { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.research-column--left { grid-column: 1; grid-row: 1; }
+.research-column--centre { grid-column: 2; grid-row: 1; padding-top: 40px; }
+.research-column--right { grid-column: 3; grid-row: 1; }
+.research-column--centre > :nth-child(odd) { margin-right: 20px; }
+.research-column--centre > :nth-child(even) { margin-left: 20px; }
+
+/* Cards */
+.research-card { position: relative; margin: 0; padding: 20px; border-radius: 10px; color: var(--card-text); background: linear-gradient(160deg,var(--card-top),var(--card-bottom)); box-shadow: 0 1px 0 #ffffff0a inset, 0 12px 28px #00000059; }
+.research-card:focus-within { z-index: 5; }
+.research-card blockquote { margin: 0; }
+.research-card blockquote p { margin: 0; font-size: 14px; line-height: 1.55; letter-spacing: 0; color: var(--card-text); }
+.research-platform { display: inline-grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: #ff4500; color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
+.research-card-source { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; }
+.research-author { color: var(--card-link); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.research-subreddit { color: var(--card-muted); font-size: 12px; }
+.research-card a { display: inline-flex; gap: 5px; align-items: center; min-height: 24px; color: var(--card-muted); font-size: 12px; text-decoration: none; white-space: nowrap; }
+.research-card a:hover { color: #fff; }
+.community-research a:focus-visible { outline: 2px solid var(--card-link); outline-offset: 2px; border-radius: 4px; }
+
+/* Post: source row, text, quiet footer */
+.research-card--post .research-card-source { margin-bottom: 12px; }
+.research-card--post figcaption { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin: 10px 0 -6px; color: var(--card-muted); font-size: 12px; }
+.research-card--post .research-excerpt { margin-right: auto; }
+
+/* Quote: mark, text, attribution at the foot */
+.research-mark { display: block; height: 26px; margin: -2px 0 6px; color: var(--card-link); font-size: 48px; font-weight: 700; line-height: 1; letter-spacing: -.05em; }
+.research-card--quote figcaption { margin: 14px 0 -4px; }
+.research-card a.research-attribution { display: flex; align-items: center; gap: 8px; white-space: normal; text-align: left; }
+.research-card a.research-attribution:hover .research-author { color: #fff; }
+.research-card--quote .research-card-source { flex-wrap: nowrap; }
+.research-card--quote .research-card-source > span:last-child { display: grid; min-width: 0; }
+.research-card--quote .research-author { font-size: 13px; }
+.research-card--quote .research-subreddit { font-size: 12px; }
+
+/* My own finding: same surface, violet voice, no platform mark */
+.research-card--finding { background: linear-gradient(160deg,#2a2638,#1f1c2a); }
+.research-card--finding h3 { margin: 0 0 8px; color: #c3b5ff; font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.research-card--finding p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--card-text); }
+.research-card--finding a { margin-top: 4px; margin-bottom: -6px; }
+
+.research-show-all { display: none; }
+.research-method { margin: 14px 0 0; max-width: 680px; font-size: 13px; line-height: 1.6; color: var(--secondary); }
+
+.research-takeaway { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
+.research-takeaway p:last-child { margin-bottom: 0; }
+
+/* Medium: two balanced columns, no overlap. Cards flow centre, left, right. */
+@container board (max-width: 900px) {
+  .research-board { display: block; columns: 2; column-gap: 14px; padding: 20px; }
+  .research-column { display: contents; }
+  .research-card { display: block; break-inside: avoid; margin: 0 0 14px !important; }
+  .research-card blockquote p, .research-card--finding h3, .research-card--finding p { font-size: 14px; }
+}
+/* Narrow: one column in reading order. */
+@container board (max-width: 540px) {
+  .research-board { columns: 1; padding: 14px; border-radius: 18px; }
+  .research-card { margin-bottom: 12px !important; padding: 18px; }
+  .research-card blockquote p, .research-card--finding h3, .research-card--finding p { font-size: 14px; }
+  .research-card a { min-height: 32px; }
+  /* The centre column (two posts and my finding) until the reader asks for the rest. */
+  .research-board[data-expanded="false"] .research-column--left,
+  .research-board[data-expanded="false"] .research-column--right { display: none; }
+  .research-show-all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; border: 0; border-radius: 999px; background: #1d1c22; color: #e6e4ec; font: 500 15px var(--font-aspekta), sans-serif; cursor: pointer; }
+  .research-show-all:focus-visible { outline: 2px solid var(--card-link); outline-offset: 3px; }
+}
+@media (max-width: 700px) {
+  .research-takeaway { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }
+}
