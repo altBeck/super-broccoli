@@ -58,7 +58,14 @@
 .research-card--finding p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--card-text); }
 .research-card--finding a { margin-top: 4px; margin-bottom: -6px; }
 
-.research-show-all { display: none; }
+/* The board opens on its centre column (three posts and my finding) until the reader asks for the rest. */
+.research-board[data-expanded="false"] { grid-template-columns: minmax(0,1fr); }
+.research-board[data-expanded="false"] .research-column--left,
+.research-board[data-expanded="false"] .research-column--right { display: none; }
+.research-board[data-expanded="false"] .research-column--centre { grid-column: 1; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; padding-top: 0; }
+.research-board[data-expanded="false"] .research-column--centre > * { margin: 0; }
+.research-show-all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; border: 0; border-radius: 999px; background: #1d1c22; color: #e6e4ec; font: 500 15px var(--font-aspekta), sans-serif; cursor: pointer; }
+.research-show-all:focus-visible { outline: 2px solid var(--card-link); outline-offset: 3px; }
 .research-method { margin: 14px 0 0; max-width: 680px; font-size: 13px; line-height: 1.6; color: var(--secondary); }
 
 .research-takeaway { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 40px; }
@@ -68,6 +75,7 @@
 @container board (max-width: 900px) {
   .research-board { display: block; columns: 2; column-gap: 14px; padding: 20px; }
   .research-column { display: contents; }
+  .research-board[data-expanded="false"] .research-column--centre { display: contents; }
   .research-card { display: block; break-inside: avoid; margin: 0 0 14px !important; }
   .research-card blockquote p, .research-card--finding h3, .research-card--finding p { font-size: 14px; }
 }
@@ -77,11 +85,6 @@
   .research-card { margin-bottom: 12px !important; padding: 18px; }
   .research-card blockquote p, .research-card--finding h3, .research-card--finding p { font-size: 14px; }
   .research-card a { min-height: 32px; }
-  /* The centre column (two posts and my finding) until the reader asks for the rest. */
-  .research-board[data-expanded="false"] .research-column--left,
-  .research-board[data-expanded="false"] .research-column--right { display: none; }
-  .research-show-all { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 12px; border: 0; border-radius: 999px; background: #1d1c22; color: #e6e4ec; font: 500 15px var(--font-aspekta), sans-serif; cursor: pointer; }
-  .research-show-all:focus-visible { outline: 2px solid var(--card-link); outline-offset: 3px; }
 }
 @media (max-width: 700px) {
   .research-takeaway { grid-template-columns: 1fr; gap: 32px; margin-top: 44px; }

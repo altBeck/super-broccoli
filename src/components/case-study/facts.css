@@ -1,7 +1,14 @@
 /* Key numbers: a quiet row in the overview. Value reads first visually; label first for screen readers. */
 .study-numbers { margin: 8px 0 0; }
-.study-numbers dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(20px,3vw,48px); margin: 0; }
-.study-numbers dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
+.study-numbers dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: clamp(12px,1.7vw,20px) clamp(14px,2vw,24px);
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+}
 .study-numbers dd { margin: 0; font-size: clamp(40px,4.2vw,64px); font-weight: 500; letter-spacing: -.065em; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
 .study-numbers dt { max-width: 22ch; font-size: 16px; line-height: 1.45; color: var(--muted-copy); }
 .study-numbers > p { margin: 22px 0 0; font-size: 14px; color: var(--label); }
@@ -19,8 +26,6 @@
 
 @media (max-width: 700px) {
   .study-numbers { margin-top: 48px; }
-  .study-numbers dl { grid-template-columns: minmax(0,1fr); gap: 28px; }
-  .study-numbers dd { font-size: 38px; }
   .study-numbers dt { font-size: 14px; }
   .study-principles { margin-top: 60px; }
   .study-principles-intro { margin-bottom: 24px; }
@@ -31,7 +36,7 @@
 }
 
 /* Principle previews: every card shows its clip above its copy. */
-.principle-preview { margin: -12px -12px 22px; }
+.principle-preview { width: calc(100% + 24px); margin: -12px -12px 22px; }
 .principle-preview video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #0b0a10; }
 .study-principles ol.is-hover li { cursor: default; outline: none; transition: background-color .2s ease; }
 .study-principles ol.is-hover li:hover, .study-principles ol.is-hover li:focus-visible { background: #ebe6d6; }

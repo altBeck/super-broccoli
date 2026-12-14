@@ -2,8 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 
-/* On narrow screens the board shows its first five cards (the centre column) and offers the rest.
-   Wider layouts show everything; the button is hidden there by CSS. */
+/* The board opens on its centre column (three posts and my finding) and offers the rest, at every width. */
 export function ResearchBoard({ children, total }: { children: ReactNode; total: number }) {
   const [expanded, setExpanded] = useState(false);
   return (

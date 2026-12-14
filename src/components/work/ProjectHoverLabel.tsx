@@ -1,12 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
 /**
  * One cursor label shared by every project card on the page (after spoony.work).
- * A frosted chip rides above the pointer on a spring; moving from one project to
+ * An orange chip rides above the pointer on a spring; moving from one project to
  * the next keeps the chip up and rolls the old name out and the new one in.
  * Mouse only: touch and pen never see it.
  */
@@ -39,6 +39,7 @@ export const projectHover = {
 const SPRING = { stiffness: 420, damping: 34, mass: 0.6 };
 const ROLL = { duration: 0.3, ease: [0.2, 0, 0, 1] as const };
 const STAGGER = 0.014;
+const subscribeToHydration = () => () => {};
 
 // Called as a function so the motion.span is AnimatePresence's direct child (popLayout needs that).
 function rollingWord(text: string, still: boolean) {
@@ -71,14 +72,13 @@ function rollingWord(text: string, still: boolean) {
 
 export function ProjectHoverLabel() {
   const reduceMotion = useReducedMotion() === true;
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const [text, setText] = useState<string | null>(null);
   const [lastText, setLastText] = useState("");
   const x = useSpring(0, SPRING);
   const y = useSpring(0, SPRING);
 
   useEffect(() => {
-    setMounted(true);
     let wasVisible = false;
     const listener: Listener = (nextText, nextX, nextY) => {
       if (nextText !== null && (!wasVisible || reduceMotion)) {

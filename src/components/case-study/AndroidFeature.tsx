@@ -37,7 +37,7 @@ const chapters: Chapter[] = [
   {
     title: "Actions",
     copy: [
-      "I kept file availability, catalogue identity, and reading progress separate. Connecting a folder does not silently start a Journey or mark an issue read. A better match should never mean starting over.",
+      "I kept three things separate: whether a file is on the phone, which comic it is, and how far the reader has got. Connecting a folder does not silently start a Journey or mark an issue read. A better match should never mean starting over.",
     ],
     image: journey,
     scene: scenePlaceKept,

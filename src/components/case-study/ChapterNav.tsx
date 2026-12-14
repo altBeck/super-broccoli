@@ -8,11 +8,11 @@ export const chapters = [
   ["overview", "Overview"],
   ["problem", "The problem"],
   ["community-research", "Community research"],
+  ["built", "How I built it"],
   ["routes", "Choosing a route"],
   ["android", "Reading on Android"],
   ["feedback", "Learning from feedback"],
   ["outcomes", "Outcomes"],
-  ["built", "How I built it"],
   ["reflection", "Reflection"],
 ] as const;
 
@@ -53,7 +53,7 @@ export function ChapterNav({ sections = chapters }: { sections?: ReadonlyArray<r
       // Room between the nav's left edge and the copy column, less the gap.
       const nav = ref.current?.getBoundingClientRect();
       const body = document.querySelector(".study-body");
-      if (nav && body && !window.matchMedia("(max-width: 700px)").matches) {
+      if (nav && body && !window.matchMedia("(max-width: 1023px)").matches) {
         const copyLeft = body.getBoundingClientRect().left + parseFloat(getComputedStyle(body).paddingLeft);
         setSpace(Math.max(MIN_WIDTH, copyLeft - nav.left - COPY_GAP));
       } else setSpace(window.innerWidth - 36);

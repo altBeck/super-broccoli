@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MediaLightbox } from "./MediaLightbox";
 
 type Props = {
   src: string;
@@ -56,6 +57,13 @@ export function CaseVideo({ src, poster, width, height, label, caption }: Props)
           aria-label={label}
           onPlay={() => setPaused(false)}
           onPause={() => setPaused(true)}
+        />
+        <MediaLightbox
+          className="case-video-expand"
+          src={src}
+          poster={poster}
+          label={label}
+          onOpen={() => { userPaused.current = true; ref.current?.pause(); }}
         />
         <button type="button" className="case-video-toggle" onClick={toggle} aria-label={paused ? "Play video" : "Pause video"} aria-pressed={paused}>
           {paused ? (

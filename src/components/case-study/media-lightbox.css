@@ -1,0 +1,97 @@
+.media-expand-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: inherit;
+  cursor: zoom-in;
+}
+
+.media-expand-trigger:focus-visible {
+  outline: 3px solid #8065e8;
+  outline-offset: 4px;
+}
+
+.case-video-expand {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.media-expand-preview { display: block; }
+
+.media-expand-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(17 15 27 / 72%);
+  color: #fff;
+}
+
+.media-expand-hint svg { width: 14px; height: 14px; }
+
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 56px clamp(16px, 4vw, 48px);
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+
+.media-lightbox[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.media-lightbox::backdrop {
+  background: transparent;
+  backdrop-filter: blur(12px);
+}
+
+.media-lightbox > :is(img, video) {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: default;
+}
+
+.media-lightbox-close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f0e8;
+  color: #1e1b29;
+  font: 30px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.media-lightbox-close:focus-visible {
+  outline: 3px solid #a694ff;
+  outline-offset: 3px;
+}

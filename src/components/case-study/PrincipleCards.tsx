@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { MediaLightbox } from "./MediaLightbox";
 
 type Principle = { title: string; body: string; evidence: string; clip: string };
 
@@ -55,7 +56,13 @@ export function PrincipleCards({ items }: { items: readonly Principle[] }) {
           onFocus={hoverMode ? () => play(i) : undefined}
           onBlur={hoverMode ? () => stop(i) : undefined}
         >
-          <div className="principle-preview" aria-hidden="true">
+          <MediaLightbox
+            className="principle-preview"
+            src={`${ROOT}${item.clip}.mp4`}
+            poster={`${ROOT}${item.clip}.jpg`}
+            label={`${item.title} demonstration`}
+            onOpen={() => stop(i)}
+          >
             <video
               ref={(el) => { videos.current[i] = el; }}
               src={`${ROOT}${item.clip}.mp4`}
@@ -66,8 +73,9 @@ export function PrincipleCards({ items }: { items: readonly Principle[] }) {
               loop
               playsInline
               preload="metadata"
+              aria-hidden="true"
             />
-          </div>
+          </MediaLightbox>
           <p><strong>{item.title}.</strong> {item.body}</p>
           <p className="study-principle-evidence">{item.evidence}</p>
         </li>

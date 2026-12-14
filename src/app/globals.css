@@ -2302,10 +2302,10 @@ button {
   translate: -50% calc(-100% - 12px);
   padding: 6px 12px;
   border-radius: 3px;
-  background: rgb(38 38 40 / 62%);
+  background: var(--hero-orange);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  color: #f4f4f5;
+  color: var(--ink);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 12px;
   font-weight: 500;

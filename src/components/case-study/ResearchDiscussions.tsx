@@ -7,9 +7,10 @@ type ResearchCard = (typeof evidence.cards)[number];
 // Editorial placement only: every quote, handle and link comes from the JSON.
 // The centre column holds shorter posts; the outer columns hold longer quotes.
 // DOM order (centre, left, right) is also the reading order when the board stacks.
-const centre = ["newcomer-overload", "search-guides"];
-const left = ["missing-tie-ins", "manual-checklists", "shareable-lists"];
-const right = ["branching-next", "creator-run", "thematic-playlists"];
+// The board opens on three posts and my finding (the centre column); the other five wait behind "Show all".
+const centre = ["newcomer-overload", "missing-tie-ins", "creator-run"];
+const left = ["search-guides", "manual-checklists", "shareable-lists"];
+const right = ["branching-next", "thematic-playlists"];
 
 const marvelThread = "https://www.reddit.com/r/MarvelUnlimited/comments/1wymr60/new_marvel_comics_app_screenshots/";
 
@@ -77,7 +78,7 @@ export function ResearchDiscussions() {
       <figure className="research-board-figure">
         <ResearchBoard total={centre.length + left.length + right.length + 1}>
           <div className="research-column research-column--centre">
-            {centre.map((id) => <PostCard key={id} card={findCard(id)} />)}
+            {centre.map((id, i) => i === 0 ? <PostCard key={id} card={findCard(id)} /> : <QuoteCard key={id} card={findCard(id)} />)}
             <aside className="research-card research-card--finding" aria-label="My study of Marvel’s new app">
               <h3>What I found in Marvel’s new app</h3>
               <p>In r/MarvelUnlimited’s thread on the app, readers’ top complaints were page margins and fit, events split by series, facsimile reprints breaking “next”, and filters that had been cut.</p>
@@ -95,7 +96,7 @@ export function ResearchDiscussions() {
       </figure>
 
       <div className="research-takeaway">
-        <div><h3>Our Interpretation</h3><p>These accounts point to a gap between finding a comic and following a story. Unclear entry points, scattered reading orders, weak search and manual tracking leave readers doing the connecting work.</p></div>
+        <div><h3>What I took from it</h3><p>These accounts point to a gap between finding a comic and following a story. Unclear entry points, scattered reading orders, weak search and manual tracking leave readers doing the connecting work.</p></div>
         <div><h3>The design response</h3><p>I designed Continuity to connect Search and Answers, Story Hubs with route choices, and Journeys with saved progress. Playlists and shareable lists, which two readers asked for, are still open questions. Whether the design reduces the work still needs testing with readers.</p></div>
       </div>
     </section>
