@@ -32,6 +32,8 @@
 .close-more .close-more-image { position: relative; aspect-ratio: 637 / 650; overflow: hidden; border-radius: 12px; }
 .close-more-image > div { transition: transform 400ms cubic-bezier(.2,0,0,1); }
 .close-more span { display: block; margin-top: 16px; font-size: 14px; color: var(--label); }
+/* Fill each line: the case-study default (balance) leaves short titles well short of the card width. */
+.close-more li h3 { text-wrap: pretty; }
 .close-more h3 { margin: 6px 0 0; font-size: 22px; font-weight: 500; line-height: 1.35; letter-spacing: -.02em; color: var(--ink); }
 .close-more a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 12px; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .close-more a:hover .close-more-image > div { transform: scale(1.02); } }

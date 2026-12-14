@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { puplarStudies } from "@/data/puplar-studies";
 import { PuplarMobileComposition } from "@/components/work/PuplarMobileComposition";
+import desktop from "@/images/projects/puplar-desktop/puplar-desktop-01.png";
+import continuity from "@/images/projects/continuity/continuity-web-graphic.png";
 import bridge from "@/images/projects/breeze/01.png";
 import "./close.css";
 
@@ -75,8 +78,8 @@ const reflections = [
   { title: "What I’d keep", body: "Freezing the cover pipeline on 12 October. Accounts, Journeys and the Reader mattered more than more covers." },
 ];
 
-const moreWork = [
-  {
+const moreWork = {
+  bridge: {
     href: "/#project-bridge",
     preview: (
       <div className="close-more-image project-media--bridge">
@@ -91,11 +94,11 @@ const moreWork = [
         </div>
       </div>
     ),
-    meta: "Bridge, Breeze · Trade technology",
+    meta: "Bridge",
     title: "Trade finance, document governance and compliance across Express, Vault and Radar",
   },
-  {
-    href: "/#project-puplar-mobile",
+  mobile: {
+    href: puplarStudies?.mobile ?? "/#project-puplar-mobile",
     preview: (
       <div className="close-more-image project-media--mobile">
         <PuplarMobileComposition
@@ -104,10 +107,30 @@ const moreWork = [
         />
       </div>
     ),
-    meta: "Puplar · Mobile product design",
+    meta: "Puplar",
     title: "Crypto, local currencies and virtual cards, made simple to manage on a phone",
   },
-];
+  desktop: {
+    href: puplarStudies?.desktop ?? "/#project-puplar-dashboard",
+    preview: (
+      <div className="close-more-image project-media--desktop">
+        <Image src={desktop} fill sizes="(max-width: 700px) 100vw, 444px" alt="Puplar dashboard on a laptop" />
+      </div>
+    ),
+    meta: "Puplar",
+    title: "A unified financial operations dashboard for payments, accounts and customers",
+  },
+  continuity: {
+    href: "/work/continuity",
+    preview: (
+      <div className="close-more-image project-media--continuity">
+        <Image src={continuity} fill sizes="(max-width: 700px) 100vw, 444px" alt="Continuity" />
+      </div>
+    ),
+    meta: "Continuity",
+    title: "Helping comic readers decide where to start and what to read next",
+  },
+};
 
 export function StudyOutcomes({ notMeasured }: { notMeasured: React.ReactNode }) {
   return (
@@ -158,12 +181,17 @@ export function StudyReflection() {
   );
 }
 
-export function MoreWork() {
+export function MoreWork({ current = "continuity" }: { current?: "continuity" | "mobile" | "desktop" }) {
+  const items = {
+    continuity: [moreWork.bridge, moreWork.mobile],
+    mobile: [moreWork.desktop, moreWork.continuity],
+    desktop: [moreWork.mobile, moreWork.continuity],
+  }[current];
   return (
     <div className="close-more">
       <h2>More work</h2>
       <ul>
-        {moreWork.map((item) => (
+        {items.map((item) => (
           <li key={item.href}>
             <Link href={item.href}>
               {item.preview}

@@ -1,4 +1,5 @@
 import type { StaticImageData } from "next/image";
+import { puplarStudies } from "./puplar-studies";
 import puplarMobileHero from "@/images/hero-img/puplar-mobile-hero.png";
 // import puplarWebHero from "@/images/hero-img/puplar-web-hero.png";
 import sunDialHero from "@/images/hero-img/sun-dial-hero.png";
@@ -81,9 +82,10 @@ export const portfolioProjects: Project[] = [
   {
     title: "Puplar – Mobile",
     slug: "puplar-mobile",
+    caseStudyHref: puplarStudies?.mobile,
     meta: "Mobile product design",
     summary:
-      "Redesigned Puplar’s mobile experience to simplify how users manage crypto, local currencies, and virtual cards. The app went on to receive 4.5 stars on Google Play and 5.0 stars on the App Store, with users praising its clean interface and ease of navigation.",
+      "I redesigned Puplar as it grew beyond virtual dollar cards. I developed the app’s visual identity and brought crypto, naira and dollar accounts into one wallet.",
     tags: [
       { label: "Product", icon: "product" },
       { label: "Design System", icon: "design-system" },
@@ -104,9 +106,10 @@ export const portfolioProjects: Project[] = [
   {
     title: "Puplar – Desktop",
     slug: "puplar-dashboard",
+    caseStudyHref: puplarStudies?.desktop,
     meta: "Web product design",
     summary:
-      "A unified financial operations dashboard bringing payments, accounts, customers, and transactions into one workspace. The design focused on clearer information hierarchy, streamlined workflows, and reusable components for consistency across the platform.",
+      "I designed Puplar’s business dashboard for finance and operations teams managing cross-border payments. They can track monthly volume, check a transfer and see which account or customer it belongs to.",
     tags: [
       { label: "Product", icon: "product" },
       { label: "Design System", icon: "design-system" },

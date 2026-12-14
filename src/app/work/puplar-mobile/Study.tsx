@@ -1,0 +1,138 @@
+import { Chapter, PuplarStudy } from "@/components/case-study/PuplarStudy";
+import { PhoneFrame, ScreenFigure, ScreenSwitcher } from "@/components/case-study/PuplarScreens";
+import accounts from "@/images/projects/puplar-studies/accounts.webp";
+import activity from "@/images/projects/puplar-studies/activity.webp";
+import card from "@/images/projects/puplar-studies/card.webp";
+import earlier from "@/images/projects/puplar-studies/earlier.webp";
+import ethereum from "@/images/projects/puplar-studies/ethereum.webp";
+import fund from "@/images/projects/puplar-studies/fund.webp";
+import home from "@/images/projects/puplar-studies/home.webp";
+import limit from "@/images/projects/puplar-studies/limit.webp";
+import more from "@/images/projects/puplar-studies/more.webp";
+import naira from "@/images/projects/puplar-studies/naira.webp";
+
+const chapters = [
+  ["overview", "Overview"],
+  ["home", "Home"],
+  ["receive", "Receiving money"],
+  ["identity", "Visual identity"],
+  ["outcomes", "Outcomes"],
+  ["reflection", "Reflection"],
+] as const;
+
+const homeScreens = [
+  {
+    src: earlier, label: "Original home.",
+    description: "Bitcoin appears as a past deposit under Fund Wallet.",
+    alt: "Original home with a dollar balance, Fund Wallet and a Bitcoin deposit",
+  },
+  {
+    src: home, label: "Redesigned home.",
+    description: "Bitcoin has a balance of its own in My Portfolio.",
+    alt: "Puplar home with Buy, Sell, Send, Receive and individual crypto balances",
+  },
+  {
+    src: activity, label: "History.",
+    description: "A separate tab groups transactions by date.",
+    alt: "Dated transaction history with naira and dollar amounts",
+  },
+];
+
+const receiveScreens = [
+  {
+    src: accounts, label: "Accounts.",
+    description: "Naira, dollars and crypto share one list.",
+    alt: "Searchable account list with a check mark beside US dollars",
+  },
+  {
+    src: naira, label: "Naira.",
+    description: "Each bank detail has its own copy button.",
+    alt: "Account name, account number and bank name for a naira transfer",
+  },
+  {
+    src: ethereum, label: "Ethereum.",
+    description: "The network stays visible after copying the address.",
+    alt: "QR code, Ethereum network, wallet address and copy confirmation",
+  },
+];
+
+const cardScreens = [
+  {
+    src: card, label: "Choosing a card",
+    description: "The edges of the green and yellow cards peek out on either side of the turquoise one.",
+    alt: "Turquoise card with overlapping curves, flanked by green and yellow cards",
+  },
+  {
+    src: fund, label: "Funding the card",
+    description: "The amount is white on deep teal. Bright green picks out the active key and Fund card button.",
+    alt: "A $40 amount above a dark keypad with a green key and Fund card button",
+  },
+  {
+    src: limit, label: "Below the minimum",
+    description: "Enter $0.10 and a lighter green strip shows the $1 to $1,000 range above the keypad.",
+    alt: "Funding screen showing a ten-cent entry and the allowed range",
+  },
+  {
+    src: more, label: "More options",
+    description: "A white sheet opens over the card, with a small green handle at the top.",
+    alt: "Card controls with options to withdraw funds or delete the card",
+  },
+];
+
+const appStore = "https://apps.apple.com/us/app/usepuplar/id6451193227";
+const googlePlay = "https://play.google.com/store/apps/details?id=com.a.puplar";
+
+export default function PuplarMobile() {
+  return (
+    <PuplarStudy
+      platform="mobile"
+      title="Redesigning Puplar beyond virtual dollar cards."
+      intro="Puplar started with virtual dollar cards. You could use Bitcoin to fund your dollar wallet, but some customers wanted to keep the Bitcoin. They also wanted to receive international payments and move money between currencies. I redesigned the app around crypto and developed its visual identity."
+      chapters={chapters}
+      hero={
+        <>
+          <PhoneFrame src={home} priority alt="Puplar portfolio" />
+          <PhoneFrame src={card} priority alt="Virtual dollar card" />
+          <PhoneFrame src={accounts} priority alt="Account selector" />
+          <PhoneFrame src={fund} priority alt="Funding a card" />
+        </>
+      }
+    >
+      <Chapter id="home" title="From recent transactions" emphasis="to what you hold.">
+        <p className="body-copy">The founders wanted people to be able to buy, sell, send and receive crypto from day one. They proposed most of the features. I added ideas of my own, and we refined them together.</p>
+        <p className="body-copy">I replaced the single Fund Wallet button with Buy, Sell, Send and Receive. Below those actions, I gave the portfolio the space that recent transactions used to occupy. Checking a recent deposit now takes a tap on History. Cards still have their own tab.</p>
+        <div className="explore-row">
+          {homeScreens.map((screen) => <ScreenFigure key={screen.src.src} screen={screen} phone />)}
+        </div>
+      </Chapter>
+
+      <Chapter id="receive" title="One Receive button." emphasis="Different details to share.">
+        <p className="body-copy">Someone sending you naira needs your bank details. Someone sending you ether needs a wallet address and the right network. In both cases, you tap Receive and choose an account. That choice determines what you can share.</p>
+        <div className="explore-row">
+          {receiveScreens.map((screen) => <ScreenFigure key={screen.src.src} screen={screen} phone />)}
+        </div>
+      </Chapter>
+
+      <Chapter id="identity" title="The founders gave me a logo" emphasis="and asked for more life.">
+        <p className="body-copy">The rest of the app’s visual identity was mine to develop. Going dark was an instinctive choice. I experimented with the palette until I landed on deep teal and bright green.</p>
+        <p className="body-copy">Both colours were already there in small doses. Teal went from the Fund Wallet button to the whole top of the home screen. The green that marked money coming in now lights up the keypad and the Fund card button.</p>
+        <p className="body-copy">The original app let people pick a card colour. I added patterns and moved the preview above the choices. Those colours carry through to the card carousel, where you can see a little of the next card before you swipe.</p>
+        <ScreenSwitcher label="Explore the visual identity on the card screens" phone screens={cardScreens} />
+      </Chapter>
+
+      <Chapter id="outcomes" title="Puplar in" emphasis="the app stores.">
+        <p className="body-copy">Puplar’s <a href={appStore}>iOS release notes</a> describe a wallet for buying, selling, sending and receiving crypto, along with USD account numbers for incoming wire transfers. The store figures below cover the app across releases.</p>
+        <div className="study-lessons puplar-ratings">
+          <div><h3>5.0 out of 5</h3><p>8 ratings on the <a href={appStore}>US App Store</a></p></div>
+          <div><h3>4.5 out of 5</h3><p>80 reviews on <a href={googlePlay}>Google Play</a></p></div>
+          <div><h3>1,000+</h3><p>Downloads on <a href={googlePlay}>Google Play</a></p></div>
+        </div>
+      </Chapter>
+
+      <Chapter id="reflection" title="Where a few words" emphasis="would help.">
+        <p className="body-copy">I made the History tab more important by moving recent transactions off the home screen. I also took its name away. Restoring the tab labels would let you find History without guessing what the receipt icon means.</p>
+        <p className="body-copy">I used “Available balance” for the $256 on the card and the $3,420.23 in the wallet. “Card balance” and “USD wallet balance” would make the distinction clear just when it matters, as you decide how much to move onto the card.</p>
+      </Chapter>
+    </PuplarStudy>
+  );
+}

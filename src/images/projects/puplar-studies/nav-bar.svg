@@ -1,0 +1,34 @@
+<svg width="1440" height="36" viewBox="0 0 1440 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1440" height="36" fill="white"/>
+<circle cx="23" cy="18" r="5" fill="#EE6A5F"/>
+<circle cx="39" cy="18" r="5" fill="#F5BD4F"/>
+<circle cx="55" cy="18" r="5" fill="#62C554"/>
+<rect x="81.5" y="12.5" width="15" height="11" rx="1.5" fill="white" stroke="#858585"/>
+<line x1="86.5" y1="13" x2="86.5" y2="23" stroke="#858585"/>
+<line x1="83.5" y1="14.5" x2="84.5" y2="14.5" stroke-linecap="round" stroke="#858585"/>
+<line x1="83.5" y1="16.5" x2="84.5" y2="16.5" stroke-linecap="round" stroke="#858585"/>
+<path d="M142 24L147.5 18.5L142 13" stroke-linecap="round" stroke-linejoin="round" stroke="#BFBFBF"/>
+<path d="M126.5 24L121 18.5L126.5 13" stroke-linecap="round" stroke-linejoin="round" stroke="#818181"/>
+<path d="M445.997 24.6663C445.997 24.6663 451.331 21.9997 451.331 17.9997V13.333L445.997 11.333L440.664 13.333V17.9997C440.664 21.9997 445.997 24.6663 445.997 24.6663Z" stroke-linecap="round" stroke-linejoin="round" stroke="#737373"/>
+<path d="M441 13.5L446 11.5V25L441.5 21L441 17V13.5Z" fill="#737373"/>
+<rect x="470" y="7" width="531" height="22" rx="5" fill="#F2F2F2"/>
+<g clip-path="url(#clip0_297_5038)">
+<path d="M986.9 14.7359C987.862 13.8237 989.121 13.4207 990.351 13.5197L990.354 12.5898C990.355 12.5405 990.37 12.4923 990.398 12.4516C990.426 12.4108 990.465 12.3791 990.511 12.3606C990.556 12.3421 990.607 12.3375 990.655 12.3474C990.703 12.3574 990.748 12.3815 990.782 12.4166L992.299 13.9333C992.398 14.0323 992.398 14.1879 992.299 14.2869L990.782 15.8036C990.623 15.9627 990.354 15.8496 990.358 15.6268L990.354 14.5273C989.343 14.4283 988.297 14.7536 987.526 15.5243C985.999 17.0517 986.183 19.6538 988.074 20.9231C989.244 21.7115 990.828 21.6903 991.981 20.8842C993.565 19.7811 993.904 17.7305 993.003 16.2137C992.897 16.0228 992.932 15.7753 993.087 15.6198C993.317 15.39 993.706 15.4324 993.869 15.7082C994.894 17.4335 994.668 19.6962 993.183 21.1812C991.394 22.9701 988.477 22.9383 986.727 21.0892C985.051 19.3144 985.133 16.4188 986.9 14.7359Z" fill="#9E9E9E"/>
+</g>
+<circle cx="1311" cy="18" r="7.5" fill="white" stroke="#797979"/>
+<path d="M1311 15.0835V20.9168" stroke-linecap="round" stroke-linejoin="round" stroke="#797979"/>
+<path d="M1313.91 18L1310.99 20.9167L1308.08 18" stroke-linecap="round" stroke-linejoin="round" stroke="#797979"/>
+<rect x="1337.5" y="14.5" width="10.9917" height="11" rx="0.5" fill="white" stroke="#797979"/>
+<rect x="1340" y="14" width="5.99584" height="1.09091" fill="white"/>
+<path d="M1340 12L1343 10L1346 12" stroke-linecap="round" stroke-linejoin="round" stroke="#797979"/>
+<path d="M1343 18V10" stroke-linecap="round" stroke-linejoin="round" stroke="#797979"/>
+<path d="M1375 13.3335V22.6668" stroke-linecap="round" stroke-linejoin="round" stroke="#797979"/>
+<path d="M1370.33 18H1379.66" stroke-linecap="round" stroke-linejoin="round" stroke="#797979"/>
+<rect x="1401.5" y="11.5" width="11" height="11" rx="1.5" fill="white" stroke="#8D8D8D"/>
+<rect x="1404.5" y="14.5" width="11" height="11" rx="1.5" fill="white" stroke="#8D8D8D"/>
+<defs>
+<clipPath id="clip0_297_5038">
+<rect width="12" height="12" fill="white" transform="matrix(-1 0 0 1 996 12)"/>
+</clipPath>
+</defs>
+</svg>
