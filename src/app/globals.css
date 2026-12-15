@@ -3086,6 +3086,17 @@ button {
 }
 
 @media (max-width: 700px) {
+.changelog-entry__case-studies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 28px;
+}
+
+.changelog-entry__case-studies .changelog-entry__case-study {
+  margin-top: 0;
+}
+
   .changelog-page {
     width: calc(100% - 32px);
     padding-top: 58px;

@@ -16,6 +16,8 @@ export type ChangelogEntry = {
   /** Add this when the release has a dedicated case study on the site. */
   caseStudyHref?: string;
   caseStudyLabel?: string;
+  /** Further case studies from the same release, listed after the first. */
+  moreCaseStudies?: { href: string; label: string }[];
 };
 
 /**
@@ -36,6 +38,7 @@ export const changelogEntries: ChangelogEntry[] = [
       "Puplar now has two case studies: the mobile app redesign and the business dashboard. All three case studies can now appear in search results.",
     caseStudyHref: "/work/puplar-mobile",
     caseStudyLabel: "Read the Puplar mobile case study",
+    moreCaseStudies: [{ href: "/work/puplar-desktop", label: "Read the Puplar desktop case study" }],
     changes: [
       { type: "Feature", text: "Added the Puplar mobile case study, on redesigning the app as it grew beyond virtual dollar cards." },
       { type: "Feature", text: "Added the Puplar desktop case study, on the business dashboard for payments, accounts and customers." },

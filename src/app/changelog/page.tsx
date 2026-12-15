@@ -122,10 +122,14 @@ export default function ChangelogPage() {
                   </ul>
 
                   {entry.caseStudyHref && entry.caseStudyLabel ? (
-                    <Link className="changelog-entry__case-study" href={entry.caseStudyHref}>
-                      {entry.caseStudyLabel}
-                      <span aria-hidden="true">↗</span>
-                    </Link>
+                    <div className="changelog-entry__case-studies">
+                      {[{ href: entry.caseStudyHref, label: entry.caseStudyLabel }, ...(entry.moreCaseStudies ?? [])].map((study) => (
+                        <Link key={study.href} className="changelog-entry__case-study" href={study.href}>
+                          {study.label}
+                          <span aria-hidden="true">↗</span>
+                        </Link>
+                      ))}
+                    </div>
                   ) : null}
                 </div>
               </article>
