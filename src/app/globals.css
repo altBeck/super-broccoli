@@ -2647,10 +2647,10 @@ button {
     display: contents;
   }
 
-  .editorial-project--puplar-mobile { order: 1; }
-  .editorial-project--continuity { order: 2; }
-  .editorial-project--puplar-dashboard { order: 3; }
-  .editorial-project--bridge { order: 4; }
+  .editorial-project--continuity { order: 1; }
+  .editorial-project--bridge { order: 2; }
+  .editorial-project--puplar-mobile { order: 3; }
+  .editorial-project--puplar-dashboard { order: 4; }
   .editorial-project--dash { order: 5; }
   .editorial-project--ledger { order: 6; }
 

@@ -7,8 +7,8 @@ export function SelectedWork() {
     portfolioProjects.map((project) => [project.slug, project]),
   );
   const columns = [
-    ["puplar-mobile", "puplar-dashboard", "dash"],
-    ["continuity", "bridge", "ledger"],
+    ["continuity", "puplar-mobile", "dash"],
+    ["bridge", "puplar-dashboard", "ledger"],
   ];
 
   return (

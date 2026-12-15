@@ -29,6 +29,25 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-9-0",
+    version: "v0.9.0",
+    date: "2026-12-15",
+    dateLabel: "15 Dec 2026",
+    title: "Vault case study",
+    summary:
+      "Bridge now has a case study: Vault, designed for the people who review, approve and sign trade documents.",
+    caseStudyHref: "/work/vault",
+    caseStudyLabel: "Read the Vault case study",
+    changes: [
+      { type: "Feature", text: "Added the Vault case study, on the invoice view, the workflow builder, signing on a phone and the design review." },
+      { type: "Feature", text: "Added a recorded clip of a one-time workflow being created, from choosing documents to publishing." },
+      { type: "Improvement", text: "The Bridge homepage card opens the Vault case study, and the sitemap lists it." },
+      { type: "Improvement", text: "Reordered the homepage projects: Continuity and Bridge lead, followed by Puplar mobile and Puplar desktop." },
+      { type: "Improvement", text: "More work cards show the Puplar dashboard and Continuity on their own backgrounds." },
+      { type: "Fix", text: "More work cards on the Puplar studies are near-square again, and stay near desktop size on tablets." },
+    ],
+  },
+  {
     id: "v0-8-0",
     version: "v0.8.0",
     date: "2026-12-14",
