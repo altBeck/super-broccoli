@@ -105,7 +105,7 @@ export const portfolioProjects: Project[] = [
   },
   {
     title: "Puplar – Desktop",
-    slug: "puplar-dashboard",
+    slug: "puplar-desktop",
     caseStudyHref: puplarStudies.desktop,
     meta: "Web product design",
     summary:
@@ -115,7 +115,7 @@ export const portfolioProjects: Project[] = [
       { label: "Design System", icon: "design-system" },
       { label: "Web", icon: "web" },
     ],
-    links: [{ href: "https://puplar.com", label: "Visit Platform" }],
+    links: [{ href: "https://puplar.com", label: "Visit Puplar" }],
     gallery: [
       puplarDesktop01,
       puplarDesktop02,

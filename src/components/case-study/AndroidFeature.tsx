@@ -3,12 +3,15 @@
 import Image, { type StaticImageData } from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
-import libraryComics from "@/images/projects/continuity/android-library-comics.webp";
-import journey from "@/images/projects/continuity/android-journey.webp";
-import libraryHome from "@/images/projects/continuity/android-library-home.webp";
-import sceneMyComics from "@/images/projects/continuity/android-scene-my-comics.webp";
-import scenePlaceKept from "@/images/projects/continuity/android-scene-place-kept.webp";
-import sceneLibrary from "@/images/projects/continuity/android-scene-library.webp";
+import { asset } from "./asset";
+
+const root = "/case-studies/continuity/";
+const libraryComics = asset(root + "android-library-comics.webp", 900, 2000);
+const journey = asset(root + "android-journey.webp", 900, 2000);
+const libraryHome = asset(root + "android-library-home.webp", 900, 2000);
+const sceneMyComics = asset(root + "android-scene-my-comics.webp", 1600, 1510);
+const scenePlaceKept = asset(root + "android-scene-place-kept.webp", 1600, 1510);
+const sceneLibrary = asset(root + "android-scene-library.webp", 1600, 1510);
 
 type Chapter = {
   title: string;

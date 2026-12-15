@@ -195,3 +195,13 @@
   }
   .puplar-desktop .media-lightbox-close { position: fixed; }
 }
+/* Facts: role, year and team, with two people under Team. */
+.puplar-study .study-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.puplar-desktop .study-facts { grid-template-columns: 1fr 1.4fr; }
+.puplar-study .study-facts dd .puplar-team-next { margin-top: 18px; }
+@media (max-width: 700px) {
+  .puplar-study .study-facts, .puplar-desktop .study-facts { grid-template-columns: 1fr; gap: 20px; }
+}
+/* The full stop after a switcher label shows only when its description does. */
+.puplar-options button .puplar-stop { display: inline; margin: 0; font: inherit; color: inherit; }
+@media (max-width: 700px) { .puplar-options button .puplar-stop { display: none; } }

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import logo from "@/images/projects/puplar-studies/logo.svg";
 import { portfolioProjects } from "@/data/projects";
 import { ChapterNav } from "./ChapterNav";
 import { MoreWork } from "./StudyClose";
@@ -19,7 +18,7 @@ type Props = {
 
 export function PuplarStudy({ platform, hero, title, intro, chapters, children }: Props) {
   const mobile = platform === "mobile";
-  const slug = mobile ? "puplar-mobile" : "puplar-dashboard";
+  const slug = mobile ? "puplar-mobile" : "puplar-desktop";
   const project = portfolioProjects.find((item) => item.slug === slug);
   if (!project) throw new Error(`Missing portfolio project: ${slug}`);
 
@@ -29,7 +28,7 @@ export function PuplarStudy({ platform, hero, title, intro, chapters, children }
         <Image src="/case-studies/continuity/close.svg" width={18} height={18} alt="" />
       </Link>
       <div className="study-hero">
-        <Image className="hero-logo" src={logo} width={110} height={36} priority alt="Puplar" />
+        <Image className="hero-logo" src="/case-studies/puplar/logo.svg" width={110} height={36} priority alt="Puplar" />
         <div className="puplar-screens">{hero}</div>
       </div>
       <ChapterNav sections={chapters} />
@@ -40,15 +39,15 @@ export function PuplarStudy({ platform, hero, title, intro, chapters, children }
           <div className="puplar-links">
             {project.links?.map(({ href, label }) => (
               <a key={href} href={href} className="study-try" target="_blank" rel="noopener noreferrer">
-                {mobile ? label : "Visit Puplar"} <span aria-hidden="true">↗</span>
+                {label} <span aria-hidden="true">↗</span>
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             ))}
           </div>
           <dl className="study-facts">
-            <div><dt>My role</dt><dd>Product designer</dd></div>
-            <div><dt>Scope</dt><dd>{mobile ? "Redesign and visual identity" : "Financial operations dashboard"}</dd></div>
-            <div><dt>Design tool</dt><dd>Figma</dd></div>
+            <div><dt>My role</dt><dd><b>Product designer</b>{mobile ? "Redesign and visual identity in Figma" : "Financial operations dashboard in Figma"}</dd></div>
+            {mobile && <div><dt>Year</dt><dd><b>2024</b>Built for iOS, then shipped to Android</dd></div>}
+            <div><dt>Team</dt><dd><b>Precious Leo</b>Founder, my main contact through the build{" "}<b className="puplar-team-next">Tonye Banigo</b>Logo, graphics, flyers and promotional material</dd></div>
           </dl>
         </section>
         {children}

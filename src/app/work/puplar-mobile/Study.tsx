@@ -1,15 +1,17 @@
 import { Chapter, PuplarStudy } from "@/components/case-study/PuplarStudy";
 import { PhoneFrame, ScreenFigure, ScreenSwitcher } from "@/components/case-study/PuplarScreens";
-import accounts from "@/images/projects/puplar-studies/accounts.webp";
-import activity from "@/images/projects/puplar-studies/activity.webp";
-import card from "@/images/projects/puplar-studies/card.webp";
-import earlier from "@/images/projects/puplar-studies/earlier.webp";
-import ethereum from "@/images/projects/puplar-studies/ethereum.webp";
-import fund from "@/images/projects/puplar-studies/fund.webp";
-import home from "@/images/projects/puplar-studies/home.webp";
-import limit from "@/images/projects/puplar-studies/limit.webp";
-import more from "@/images/projects/puplar-studies/more.webp";
-import naira from "@/images/projects/puplar-studies/naira.webp";
+import { asset } from "@/components/case-study/asset";
+
+const accounts = asset("/case-studies/puplar-mobile/accounts.webp", 375, 812);
+const activity = asset("/case-studies/puplar-mobile/activity.webp", 375, 812);
+const card = asset("/case-studies/puplar-mobile/card.webp", 750, 1624);
+const earlier = asset("/case-studies/puplar-mobile/earlier.webp", 750, 1624);
+const ethereum = asset("/case-studies/puplar-mobile/ethereum.webp", 375, 949);
+const fund = asset("/case-studies/puplar-mobile/fund.webp", 375, 812);
+const home = asset("/case-studies/puplar-mobile/home.webp", 375, 812);
+const limit = asset("/case-studies/puplar-mobile/limit.webp", 375, 812);
+const more = asset("/case-studies/puplar-mobile/more.webp", 375, 812);
+const naira = asset("/case-studies/puplar-mobile/naira.webp", 375, 812);
 
 const chapters = [
   ["overview", "Overview"],
@@ -80,14 +82,14 @@ const cardScreens = [
 ];
 
 const appStore = "https://apps.apple.com/us/app/usepuplar/id6451193227";
-const googlePlay = "https://play.google.com/store/apps/details?id=com.a.puplar";
+const googlePlay = "https://play.google.com/store/apps/details?id=com.a.puplar&pcampaignid=web_share";
 
 export default function PuplarMobile() {
   return (
     <PuplarStudy
       platform="mobile"
       title="Redesigning Puplar beyond virtual dollar cards."
-      intro="Puplar started with virtual dollar cards. You could use Bitcoin to fund your dollar wallet, but some customers wanted to keep the Bitcoin. They also wanted to receive international payments and move money between currencies. I redesigned the app around crypto and developed its visual identity."
+      intro="Puplar started with virtual dollar cards that you funded with Bitcoin. As it grew into a wallet for sending and receiving naira, dollars and crypto, I redesigned the app around what you hold and developed its visual identity."
       chapters={chapters}
       hero={
         <>
@@ -99,7 +101,7 @@ export default function PuplarMobile() {
       }
     >
       <Chapter id="home" title="From recent transactions" emphasis="to what you hold.">
-        <p className="body-copy">The founders wanted people to be able to buy, sell, send and receive crypto from day one. They proposed most of the features. I added ideas of my own, and we refined them together.</p>
+        <p className="body-copy">Precious Leo, Puplar’s founder, wanted people to be able to buy, sell, send and receive crypto from day one. Precious proposed most of the features. I added ideas of my own, and we refined them together.</p>
         <p className="body-copy">I replaced the single Fund Wallet button with Buy, Sell, Send and Receive. Below those actions, I gave the portfolio the space that recent transactions used to occupy. Checking a recent deposit now takes a tap on History. Cards still have their own tab.</p>
         <div className="explore-row">
           {homeScreens.map((screen) => <ScreenFigure key={screen.src.src} screen={screen} phone />)}
@@ -108,14 +110,15 @@ export default function PuplarMobile() {
 
       <Chapter id="receive" title="One Receive button." emphasis="Different details to share.">
         <p className="body-copy">Someone sending you naira needs your bank details. Someone sending you ether needs a wallet address and the right network. In both cases, you tap Receive and choose an account. That choice determines what you can share.</p>
+        <p className="body-copy">For some people, the point was getting paid in dollars. In February 2024, one Google Play reviewer wrote, “Finally have a dollar account. So I can run all my Ads.”</p>
         <div className="explore-row">
           {receiveScreens.map((screen) => <ScreenFigure key={screen.src.src} screen={screen} phone />)}
         </div>
       </Chapter>
 
-      <Chapter id="identity" title="The founders gave me a logo" emphasis="and asked for more life.">
-        <p className="body-copy">The rest of the app’s visual identity was mine to develop. Going dark was an instinctive choice. I experimented with the palette until I landed on deep teal and bright green.</p>
-        <p className="body-copy">Both colours were already there in small doses. Teal went from the Fund Wallet button to the whole top of the home screen. The green that marked money coming in now lights up the keypad and the Fund card button.</p>
+      <Chapter id="identity" title="Tonye Banigo designed the logo." emphasis="Precious asked for more life.">
+        <p className="body-copy">Tonye also made Puplar’s graphics, flyers and promotional material. The app’s own visual identity was mine to develop. I experimented with the palette until I landed on deep teal and bright green.</p>
+        <p className="body-copy">Both colours were already there in small doses. Teal went from the Fund Wallet button to the whole top of the home screen. The green that marked money coming in now lights up the keypad and the Fund card button. On a dark screen, the card colours and that green are the brightest things you see, so your eye goes to the card and the next action first.</p>
         <p className="body-copy">The original app let people pick a card colour. I added patterns and moved the preview above the choices. Those colours carry through to the card carousel, where you can see a little of the next card before you swipe.</p>
         <ScreenSwitcher label="Explore the visual identity on the card screens" phone screens={cardScreens} />
       </Chapter>

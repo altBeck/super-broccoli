@@ -8,7 +8,7 @@ export function SelectedWork() {
   );
   const columns = [
     ["continuity", "puplar-mobile", "dash"],
-    ["bridge", "puplar-dashboard", "ledger"],
+    ["bridge", "puplar-desktop", "ledger"],
   ];
 
   return (

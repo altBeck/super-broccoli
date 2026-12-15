@@ -2650,7 +2650,7 @@ button {
   .editorial-project--continuity { order: 1; }
   .editorial-project--bridge { order: 2; }
   .editorial-project--puplar-mobile { order: 3; }
-  .editorial-project--puplar-dashboard { order: 4; }
+  .editorial-project--puplar-desktop { order: 4; }
   .editorial-project--dash { order: 5; }
   .editorial-project--ledger { order: 6; }
 

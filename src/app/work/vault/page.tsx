@@ -173,9 +173,9 @@ export default function VaultStudy() {
           <Heading emphasis="Could I get back to the folder?">I could open the invoice.</Heading>
           <p className="body-copy">Chidera Ani managed the product and its engineering, with Ben on the frontend and Saheed on the backend. Part of my work with them was writing down how each screen should behave so we could compare the build with the design. In November, I started logging issues as I worked through Vault. Two of them came down to remembering where someone started.</p>
           <figure className="vault-trail">
-            <div><span>What I saw</span><p>Documents　/　Documents　/　<b>INV_0428</b></p></div>
-            <div><span>What I proposed</span><p>Folders　/　Shipment 0428　/　<b>INV_0428</b></p></div>
-            <figcaption>Reconstruction of the two paths using the sample invoice.</figcaption>
+            <div><span>What I saw</span><p>Documents　/　Documents　/　<b>INV-2025-00123</b></p></div>
+            <div><span>What I proposed</span><p>Folders　/　Torus Imports　/　<b>INV-2025-00123</b></p></div>
+            <figcaption>Reconstruction of the two paths, using the commercial invoice shown earlier.</figcaption>
           </figure>
           <div className="study-lessons">
             <div><h3>Opening a document</h3><p>I opened a file from a folder and saw “Documents” twice in the breadcrumb. The file was right, but I’d lost my way back to the shipment. I asked for the path to preserve the parent folder.</p></div>

@@ -2,7 +2,9 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
-import frame from "@/images/projects/puplar-studies/iphone-frame.webp";
+import { asset } from "./asset";
+
+const frame = asset("/case-studies/puplar/iphone-frame.webp", 874, 1766);
 import { MediaLightbox } from "./MediaLightbox";
 
 type Screen = {
@@ -55,13 +57,13 @@ export function ScreenSwitcher({ screens, label, phone = false }: {
       <div role="group" aria-label={label} className="puplar-options">
         {screens.map((screen, i) => (
           <button key={screen.label} type="button" aria-pressed={index === i} onClick={() => setIndex(i)}>
-            {screen.label}
+            {screen.label}<span className="puplar-stop">.</span>
             <span>{screen.description}</span>
           </button>
         ))}
       </div>
       <div aria-live="polite" aria-atomic="true">
-        <p className="puplar-caption">{active.description}</p>
+        <p className="puplar-caption"><b>{active.label}.</b> {active.description}</p>
         <Preview screen={active} phone={phone} />
       </div>
     </div>

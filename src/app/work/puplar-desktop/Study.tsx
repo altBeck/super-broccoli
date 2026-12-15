@@ -1,13 +1,16 @@
 import Image from "next/image";
-import browserBar from "@/images/projects/puplar-studies/nav-bar.svg";
-import completed from "@/images/projects/puplar-studies/completed.webp";
-import failed from "@/images/projects/puplar-studies/failed.webp";
-import customers from "@/images/projects/puplar-studies/customers.webp";
 import { Chapter, PuplarStudy } from "@/components/case-study/PuplarStudy";
 import { ScreenFigure, ScreenSwitcher } from "@/components/case-study/PuplarScreens";
-import dashboard from "@/images/hero-img/puplar-web-hero.png";
-import account from "@/images/projects/puplar-desktop/puplar-desktop-03.png";
-import accounts from "@/images/projects/puplar-desktop/puplar-desktop-06.png";
+import { asset } from "@/components/case-study/asset";
+
+const root = "/case-studies/puplar-desktop/";
+const browserBar = asset(root + "nav-bar.svg", 1440, 36);
+const completed = asset(root + "completed.webp", 1440, 900);
+const failed = asset(root + "failed.webp", 1440, 900);
+const customers = asset(root + "customers.webp", 1440, 900);
+const dashboard = asset(root + "dashboard.webp", 2112, 1320);
+const account = asset(root + "account.webp", 1728, 1080);
+const accounts = asset(root + "accounts.webp", 1728, 1080);
 
 const chapters = [
   ["overview", "Overview"],
