@@ -29,7 +29,7 @@ export const site = {
     "Lead Product Designer at Bridge, a Breeze company, turning complex products into clear, scalable experiences through strategy, systems and craft.",
   locale: "en_US",
   // Update when user-facing portfolio content or its machine-readable metadata changes.
-  lastModified: "2026-10-08",
+  lastModified: "2026-12-14",
   email: "contact@bekanno.com",
   employer: {
     name: "Bridge",
