@@ -3076,16 +3076,6 @@ button {
   transition: color 160ms ease, transform 160ms ease;
 }
 
-.changelog-entry__case-study:hover {
-  color: var(--text-primary);
-  transform: translateX(3px);
-}
-
-#project-ledger {
-  scroll-margin-top: 105px;
-}
-
-@media (max-width: 700px) {
 .changelog-entry__case-studies {
   display: flex;
   flex-wrap: wrap;
@@ -3097,6 +3087,16 @@ button {
   margin-top: 0;
 }
 
+.changelog-entry__case-study:hover {
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+
+#project-ledger {
+  scroll-margin-top: 105px;
+}
+
+@media (max-width: 700px) {
   .changelog-page {
     width: calc(100% - 32px);
     padding-top: 58px;
