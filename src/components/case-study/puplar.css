@@ -158,9 +158,6 @@
 .puplar-ratings > div { padding: 24px; border-radius: 12px; background: #e0ede7; }
 .puplar-ratings h3 { color: var(--puplar); font-size: 28px; }
 .puplar-ratings a, .puplar-study .body-copy a { color: var(--puplar); text-decoration: underline; text-underline-offset: 3px; }
-.puplar-study .close-more .close-more-image { aspect-ratio: 1.6; }
-.puplar-study .close-more-image > img { object-fit: cover; }
-.puplar-study .close-more-image .puplar-mobile-composition__phone { width: 42%; left: 29%; bottom: -15%; }
 
 @media (max-width: 700px) {
   .puplar-study .study-hero { height: clamp(310px, 93vw, 445px); }
