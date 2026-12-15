@@ -27,6 +27,43 @@ export type ChangelogEntry = {
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    id: "v0-8-0",
+    version: "v0.8.0",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "Two Puplar case studies",
+    summary:
+      "Puplar now has two case studies: the mobile app redesign and the business dashboard. All three case studies can now appear in search results.",
+    caseStudyHref: "/work/puplar-mobile",
+    caseStudyLabel: "Read the Puplar mobile case study",
+    changes: [
+      { type: "Feature", text: "Added the Puplar mobile case study, on redesigning the app as it grew beyond virtual dollar cards." },
+      { type: "Feature", text: "Added the Puplar desktop case study, on the business dashboard for payments, accounts and customers." },
+      { type: "Improvement", text: "The Puplar homepage cards open their case studies and have shorter summaries." },
+      { type: "Improvement", text: "Search engines can now index the Continuity and Puplar case studies, and the sitemap lists all three." },
+      { type: "Improvement", text: "More work cards show only the project name above each title, and the titles use the full card width." },
+    ],
+  },
+  {
+    id: "v0-7-6",
+    version: "v0.7.6",
+    date: "2026-12-14",
+    dateLabel: "14 Dec 2026",
+    title: "Continuity case study, told through the testers",
+    summary:
+      "The Continuity case study now leads with what testers did and said, and its introduction fits on the first screen.",
+    caseStudyHref: "/work/continuity",
+    caseStudyLabel: "Read the Continuity case study",
+    changes: [
+      { type: "Improvement", text: "Outcomes open with one tester’s 15-of-15 Captain America Journey; the 2,500+ tests moved into the release step." },
+      { type: "Improvement", text: "Quoted the iPad tester’s reply to the revised landing: “It is better now.”" },
+      { type: "Improvement", text: "Re-recorded the Follow video on the same Captain America Journey the tester described." },
+      { type: "Improvement", text: "The List and Timeline decision now sits in a result card with a clear headline." },
+      { type: "Improvement", text: "Merged the introduction into one paragraph and shortened the hero so Try Continuity shows on laptop screens without scrolling." },
+      { type: "Fix", text: "The role now reads Product Designer & Engineer, and spelling follows British English throughout." },
+    ],
+  },
+  {
     id: "v0-7-5",
     version: "v0.7.5",
     date: "2026-12-14",
