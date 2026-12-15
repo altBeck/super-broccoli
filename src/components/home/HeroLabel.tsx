@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { HeroShapeControl } from "./HeroShapeControl";
 import { LiveTime } from "./LiveTime";
 
@@ -158,15 +157,21 @@ export function HeroLabel() {
 
         <div className="hero-label__grid">
           <div className="binary-display">
-            <Image
-              src="/media/beck-binary-label-animated.gif"
-              alt=""
+            {/* A 70KB video in place of the 1.4MB GIF it was exported from. */}
+            <video
+              src="/media/beck-binary-label.mp4"
+              poster="/media/beck-binary-label-poster.webp"
               width={380}
               height={58}
-              unoptimized
-              priority
-              sizes="380px"
+              autoPlay
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              aria-hidden="true"
               className="binary-display__image"
+              // The video's white ground multiplies into the label's own grey, matching it exactly in every browser.
+              style={{ mixBlendMode: "multiply" }}
             />
           </div>
 

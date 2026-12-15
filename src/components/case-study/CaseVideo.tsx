@@ -26,12 +26,20 @@ export function CaseVideo({ src, poster, width, height, label, caption }: Props)
     if (!video) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduce.matches) userPaused.current = true;
+    // Start buffering about a screen and a half before the video arrives, so
+    // it can play the moment it does instead of waiting on a slow connection.
+    const warm = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      video.preload = "auto";
+      warm.disconnect();
+    }, { rootMargin: "150% 0px" });
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !userPaused.current) video.play().catch(() => {});
       else if (!entry.isIntersecting) video.pause();
     }, { threshold: 0.35 });
+    warm.observe(video);
     observer.observe(video);
-    return () => observer.disconnect();
+    return () => { warm.disconnect(); observer.disconnect(); };
   }, []);
 
   const toggle = () => {
