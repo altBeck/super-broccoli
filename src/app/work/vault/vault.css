@@ -1,0 +1,105 @@
+.vault-study {
+  --muted-copy: #686575;
+  --label: #696676;
+}
+.vault-study .study-hero {
+  max-height: 38vw;
+  background: linear-gradient(132deg, #0c2239, #16469c 54%, #5463cc);
+}
+.vault-study .hero-logo { filter: brightness(0) invert(1); width: clamp(90px, 8vw, 124px); top: 3.1vw; }
+.vault-study .study-hero img:not(.hero-logo) {
+  top: max(25%, 7.5vw);
+  border-radius: .6vw .6vw 0 0;
+  box-shadow: 0 12px 44px #030b3726;
+}
+.vault-library { left: 3.75%; width: 47%; }
+.vault-invoice { left: 52.25%; width: 27%; }
+.vault-sign { left: 80.75%; width: 15%; }
+.vault-study .recording img { width: 100%; height: auto; border-radius: 16px; display: block; }
+.vault-study .vault-pair {
+  aspect-ratio: 1.76;
+  background: linear-gradient(135deg,#153978,#5765b9);
+  overflow: hidden;
+  position: relative;
+  border-radius: 18px;
+}
+.vault-study .vault-pair img { position: absolute; width: 84%; left: 5%; top: 12%; border-radius: 8px; box-shadow: 0 18px 44px #0a123d3d; }
+.vault-study .vault-pair img + img { width: 46%; top: 22%; left: 48%; }
+.vault-study .feedback-result > span { font-size: 16px; font-weight: 600; letter-spacing: 0; color: var(--ink); }
+.vault-study .feedback-result p { font-size: 17px; line-height: 1.55; }
+.vault-study .study-lessons { margin-bottom: 0; }
+.vault-compare { margin-top: 52px; }
+.vault-compare h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+.vault-switch { display: inline-flex; padding: 4px; margin: 18px 0 24px; border-radius: 32px; background: #eeebdf; }
+.vault-switch button { background: none; padding: 0 20px; border: 0; color: var(--ink); font: inherit; font-size: 16px; font-weight: 550; border-radius: inherit; cursor: pointer; min-height: 44px; }
+.vault-switch button[aria-pressed="true"] { background: var(--ink); color: white; }
+.vault-steps, .vault-phones { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.vault-phones { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.vault-steps figure, .vault-phones figure { margin: 0; }
+.vault-study :is(.vault-step,.vault-phone) {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.35;
+  background: #dde5f6;
+  padding: 6%;
+  border-radius: 16px;
+}
+.vault-study .vault-phone { padding: 10% 13%; aspect-ratio: auto; background: #e3e4f4; }
+.vault-step img, .vault-phone img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 30px #20255217; }
+.vault-phone img { border-radius: 12% / 5.5%; outline: 4px solid #181923; }
+.vault-study :is(.vault-steps,.vault-phones) figcaption { font-size: 16px; line-height: 1.45; color: var(--label); margin-top: 14px; }
+.vault-study :is(.vault-steps,.vault-phones) figcaption b { display: block; color: var(--ink); margin-bottom: 4px; font-weight: 600; }
+.vault-study .study-ending { padding-top: 36px; }
+.vault-trail { margin: 0; }
+.vault-trail div { padding: 20px 26px; background: #f1eee3; border-radius: 14px; }
+.vault-trail div + div { background: #e3e9f7; margin-top: 8px; }
+.vault-trail span, .vault-trail figcaption { color: var(--label); font-size: 15px; }
+.vault-trail p { margin: 6px 0 0; font-size: clamp(15px, 2vw, 20px); }
+.vault-trail figcaption { margin-top: 12px; }
+@media (min-width: 701px) and (max-width: 1023px) {
+  .vault-study .study-body #overview { padding-top: 42px; }
+  .vault-study .study-close { top: 24px; }
+}
+@media (max-width: 700px) {
+  .vault-study .study-hero { height: clamp(270px, 76vw, 420px); max-height: none; }
+  .vault-study .hero-logo { top: 23px; width: 94px; }
+  .vault-study .study-hero img:not(.hero-logo) { top: 82px; border-radius: 5px; }
+  .vault-library { width: 111%; left: 5%; }
+  .vault-invoice { display: none; }
+  .vault-study .study-hero .vault-sign:not(.hero-logo) { top: 120px; left: 60%; width: 35%; border-radius: 10% / 5%; box-shadow: 0 0 0 3px #151523, 0 8px 28px #0b143d44; }
+  .vault-study .vault-pair { aspect-ratio: 1.2; }
+  .vault-study .vault-pair img { width: 112%; }
+  .vault-study .vault-pair img + img { width: 66%; top: 29%; left: 30%; }
+  .vault-steps { grid-template-columns: 1fr; gap: 28px; }
+  .vault-phones { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
+  .vault-phones figure { flex: 0 0 76%; scroll-snap-align: start; }
+  .vault-study .feedback-result { grid-template-columns: 1fr; gap: 12px; }
+  .vault-study .study-heading h2 { font-size: clamp(28px, 8vw, 38px); }
+  .vault-study #overview > h1 { font-size: clamp(30px, 8.6vw, 40px); margin-bottom: 36px; }
+}
+/* Real Figma frames: landscape document view in the hero and the pair */
+.vault-invoice { left: 52.25%; width: 44%; }
+.vault-sign { display: none; }
+.vault-study .vault-pair img + img { width: 62%; top: 26%; left: 34%; }
+.vault-steps + .vault-phone-row { margin-top: 36px; }
+.vault-study .vault-step { aspect-ratio: auto; padding: 5%; }
+.vault-study .vault-step { background: #eeead7; }
+.vault-study .vault-pair { background: #eeead7; }
+.vault-step img { box-shadow: 0 0 0 1px #2a26401a, 0 10px 30px #2a264014; }
+.vault-study .vault-products { grid-template-columns: repeat(3, minmax(0,1fr)); margin: 32px 0 40px; }
+.vault-study .vault-products { gap: 12px; }
+.vault-study .vault-products > div { padding: 22px 20px 24px; border-radius: 16px; background: #eeead7; }
+@media (max-width: 1023px) { .vault-study .vault-products { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 700px) { .vault-study .vault-products { grid-template-columns: 1fr; } }
+.vault-steps + .study-lessons { margin-top: 40px; }
+/* Each panel starts at its 48px of padding and grows by its image's aspect ratio, so the two images come out the same height. */
+.vault-ds { display: flex; gap: 18px; align-items: stretch; }
+.vault-ds > .media-expand-trigger { flex: var(--ratio) 1 48px; min-width: 0; width: auto; }
+.vault-ds > :has(.vault-ds-status) { --ratio: .9646; }
+.vault-ds > :has(.vault-ds-notice) { --ratio: 2.1277; }
+.vault-study .vault-ds .vault-step { box-sizing: border-box; height: 100%; padding: 24px; border-radius: 16px; display: block; }
+.vault-study .vault-ds img { border-radius: 8px; }
+.vault-steps + .recording { margin-top: 40px; }
+@media (max-width: 700px) { .vault-ds { flex-direction: column; } .vault-ds > .media-expand-trigger { flex: none; } .vault-study .vault-ds .vault-step { padding: 18px; } }
+.vault-study .study-facts > .vault-team { grid-column: 1 / -1; }
+.vault-study .vault-team dd { max-width: 46em; }

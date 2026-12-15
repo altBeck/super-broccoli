@@ -3,7 +3,7 @@ import Link from "next/link";
 import { puplarStudies } from "@/data/puplar-studies";
 import { PuplarMobileComposition } from "@/components/work/PuplarMobileComposition";
 import desktop from "@/images/projects/puplar-desktop/puplar-desktop-01.png";
-import continuity from "@/images/projects/continuity/continuity-web-graphic.png";
+import continuity from "@/images/projects/continuity/discovery-search.webp";
 import bridge from "@/images/projects/breeze/01.png";
 import "./close.css";
 
@@ -80,7 +80,7 @@ const reflections = [
 
 const moreWork = {
   bridge: {
-    href: "/#project-bridge",
+    href: "/work/vault",
     preview: (
       <div className="close-more-image project-media--bridge">
         <div className="project-media__asset-frame">
@@ -95,7 +95,7 @@ const moreWork = {
       </div>
     ),
     meta: "Bridge",
-    title: "Trade finance, document governance and compliance across Express, Vault and Radar",
+    title: "Designing Vault for the people who review, approve and sign trade documents",
   },
   mobile: {
     href: puplarStudies.mobile,
@@ -113,8 +113,8 @@ const moreWork = {
   desktop: {
     href: puplarStudies.desktop,
     preview: (
-      <div className="close-more-image project-media--desktop">
-        <Image src={desktop} fill sizes="(max-width: 700px) 100vw, 444px" alt="Puplar dashboard on a laptop" />
+      <div className="close-more-image close-more-image--desktop">
+        <Image src={desktop} sizes="(max-width: 700px) 100vw, 640px" alt="Puplar dashboard on a laptop" />
       </div>
     ),
     meta: "Puplar",
@@ -123,8 +123,8 @@ const moreWork = {
   continuity: {
     href: "/work/continuity",
     preview: (
-      <div className="close-more-image project-media--continuity">
-        <Image src={continuity} fill sizes="(max-width: 700px) 100vw, 444px" alt="Continuity" />
+      <div className="close-more-image close-more-image--continuity">
+        <Image src={continuity} sizes="(max-width: 700px) 90vw, 560px" alt="Continuity comic discovery and search results" />
       </div>
     ),
     meta: "Continuity",
@@ -181,8 +181,9 @@ export function StudyReflection() {
   );
 }
 
-export function MoreWork({ current = "continuity" }: { current?: "continuity" | "mobile" | "desktop" }) {
+export function MoreWork({ current = "continuity" }: { current?: "continuity" | "mobile" | "desktop" | "vault" }) {
   const items = {
+    vault: [moreWork.continuity, moreWork.desktop],
     continuity: [moreWork.bridge, moreWork.mobile],
     mobile: [moreWork.desktop, moreWork.continuity],
     desktop: [moreWork.mobile, moreWork.continuity],

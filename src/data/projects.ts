@@ -142,6 +142,7 @@ export const portfolioProjects: Project[] = [
   {
     title: "Bridge",
     slug: "bridge",
+    caseStudyHref: "/work/vault",
     meta: "Trade technology products",
     summary:
       "As Lead Product Designer at Breeze, I design products developed through Bridge, its trade-technology company. My work spans digital trade finance, document governance, and compliance, covering product strategy, UX architecture, complex multi-role workflows, interaction design, and scalable design systems across products including Express, Vault, and Radar.",

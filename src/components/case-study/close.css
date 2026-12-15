@@ -65,3 +65,15 @@
   .close-more { margin-top: 64px; padding-bottom: 120px; }
   .close-more ul { grid-template-columns: 1fr; }
 }
+
+/* Product images keep their own proportions, centred on their own background. */
+.close-more .close-more-image--desktop,
+.close-more .close-more-image--continuity { display: grid; place-items: center; }
+.close-more .close-more-image--desktop { background: #063f36; }
+.close-more .close-more-image--desktop img { width: 100%; height: auto; }
+.close-more .close-more-image--continuity { background: linear-gradient(180deg, #2755a2 0%, #7a4475 100%); }
+.close-more .close-more-image--continuity img { width: 86%; height: auto; border-radius: 8px; box-shadow: 0 18px 44px #10123a40; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .close-more-image--desktop img, .close-more-image--continuity img { transition: transform 400ms cubic-bezier(.2,0,0,1); }
+  .close-more a:hover :is(.close-more-image--desktop, .close-more-image--continuity) img { transform: scale(1.02); }
+}
